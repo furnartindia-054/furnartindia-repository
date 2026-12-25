@@ -1,0 +1,4256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FURN ART INDIA | Premium CRM Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #d8b16c;
+    --gold-light: #f3dca8;
+    --navy: #111a32;
+    --navy2: #1b2949;
+    --muted: #a9b7d2;
+    --border: rgba(255,255,255,.15);
+    --glass: rgba(255,255,255,.075);
+    --white: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    color: var(--white);
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(72,97,151,.45), transparent 35%),
+        radial-gradient(ellipse at 90% 85%, rgba(112,76,135,.28), transparent 35%),
+        linear-gradient(135deg,#0e162c,#192746 55%,#10172d);
+    background-attachment: fixed;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+/* =====================================
+   GLASS TOP HEADER
+===================================== */
+
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 15px 28px;
+    background: rgba(10,17,35,.78);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 12px 40px rgba(0,0,0,.15);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 230px;
+}
+
+.brand-logo {
+    width: 47px;
+    height: 47px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg,#f4dda9,#b88a40);
+    color: #19233c;
+    font-weight: 900;
+    font-size: 25px;
+    box-shadow: 0 7px 22px rgba(215,173,96,.2);
+    transform: perspective(100px) rotateY(-8deg) rotateX(5deg);
+}
+
+.brand-name {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    white-space: nowrap;
+}
+
+.brand-tagline {
+    color: var(--gold);
+    font-size: 9px;
+    margin-top: 4px;
+    letter-spacing: .3px;
+}
+
+/* =====================================
+   TOP NAVIGATION
+===================================== */
+
+.top-navigation {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex: 1;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.nav-link-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-decoration: none;
+    color: #b7c3dc;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 11px 12px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    white-space: nowrap;
+    transition: all .3s ease;
+    cursor: pointer;
+}
+
+.nav-link-custom i {
+    font-size: 14px;
+}
+
+.nav-link-custom:hover {
+    color: white;
+    background: rgba(255,255,255,.09);
+    border-color: rgba(255,255,255,.13);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.18);
+}
+
+.nav-link-custom.active {
+    color: #fff;
+    background: linear-gradient(
+        135deg,
+        rgba(216,177,108,.28),
+        rgba(255,255,255,.07)
+    );
+    border-color: rgba(216,177,108,.35);
+    box-shadow: inset 0 1px rgba(255,255,255,.1),
+                0 7px 20px rgba(0,0,0,.15);
+    transform: perspective(100px) rotateX(-2deg);
+}
+
+/* =====================================
+   HEADER PROFILE
+===================================== */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.notification-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--glass);
+    color: white;
+    font-size: 17px;
+}
+
+.notification-dot {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    top: 7px;
+    right: 8px;
+    background: #ff6868;
+    border-radius: 50%;
+}
+
+.profile-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 11px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.06);
+}
+
+.profile-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#f0d294,#b88b42);
+    color: #18223b;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.profile-name {
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.profile-role {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+/* =====================================
+   MOBILE NAVIGATION
+===================================== */
+
+.mobile-nav-toggle {
+    display: none;
+    background: rgba(255,255,255,.08);
+    color: white;
+    border: 1px solid var(--border);
+    padding: 9px 13px;
+    border-radius: 10px;
+}
+
+.mobile-nav {
+    display: none;
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid var(--border);
+}
+
+.mobile-nav.open {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.main-content {
+    padding: 30px 32px;
+    max-width: 1800px;
+    margin: auto;
+}
+
+.page-section {
+    display: none;
+    animation: fadeIn .35s ease;
+}
+
+.page-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.page-title {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.page-subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+/* =====================================
+   GLASS CARDS
+===================================== */
+
+.glass-card {
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.105),
+        rgba(255,255,255,.035)
+    );
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 19px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.14),
+                inset 0 1px rgba(255,255,255,.08);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    transition: .3s ease;
+}
+
+.glass-card:hover {
+    border-color: rgba(216,177,108,.27);
+}
+
+.stat-card {
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(216,177,108,.07);
+    right: -35px;
+    bottom: -45px;
+}
+
+.stat-card:hover {
+    transform: perspective(800px) rotateX(2deg) translateY(-5px);
+    box-shadow: 0 20px 45px rgba(0,0,0,.2);
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: rgba(216,177,108,.16);
+    color: var(--gold);
+    font-size: 21px;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: 800;
+    margin-top: 17px;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.stat-change {
+    color: #72dfb2;
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+.content-card {
+    padding: 23px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.muted {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.btn-gold {
+    background: linear-gradient(135deg,#f2d79d,#bd914a);
+    color: #18213b;
+    border: none;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 11px 16px;
+    box-shadow: 0 6px 18px rgba(215,173,96,.13);
+    transition: .25s;
+}
+
+.btn-gold:hover {
+    color: #111a32;
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+    box-shadow: 0 10px 25px rgba(215,173,96,.25);
+}
+
+.btn-outline-glass {
+    color: white;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.055);
+    border-radius: 10px;
+    font-size: 10px;
+    padding: 9px 13px;
+}
+
+.btn-outline-glass:hover {
+    color: white;
+    background: rgba(255,255,255,.13);
+    border-color: var(--gold);
+}
+
+/* =====================================
+   INPUTS
+===================================== */
+
+.form-control,
+.form-select {
+    background: rgba(255,255,255,.065);
+    color: white;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 10px;
+    font-size: 11px;
+    padding: 10px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: rgba(255,255,255,.1);
+    color: white;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 .15rem rgba(216,177,108,.12);
+}
+
+.form-control::placeholder {
+    color: #8492ad;
+}
+
+.form-select option {
+    background: #192541;
+    color: white;
+}
+
+.form-label {
+    color: #b6c2d9;
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+/* =====================================
+   TABLES
+===================================== */
+
+.table-responsive {
+    border-radius: 12px;
+}
+
+.table {
+    color: #eaf0ff;
+    vertical-align: middle;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background: rgba(255,255,255,.035);
+    color: #aebbd5;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    padding: 15px 12px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+}
+
+.table tbody td {
+    color: #e7edfb;
+    font-size: 10px;
+    padding: 15px 12px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.lead-row {
+    cursor: pointer;
+    transition: .2s;
+}
+
+.lead-row:hover {
+    background: rgba(255,255,255,.075);
+}
+
+.customer-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+}
+
+.customer-id {
+    color: #94a3c0;
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-new {
+    background: rgba(64,156,255,.15);
+    color: #80c2ff;
+}
+
+.status-contacted {
+    background: rgba(215,173,96,.15);
+    color: #e9c477;
+}
+
+.status-qualified {
+    background: rgba(55,202,151,.15);
+    color: #70e2b8;
+}
+
+.status-negotiation {
+    background: rgba(174,115,255,.15);
+    color: #c6a3ff;
+}
+
+.status-converted {
+    background: rgba(55,202,151,.2);
+    color: #80edbe;
+}
+
+.status-lost {
+    background: rgba(255,100,100,.15);
+    color: #ff9a9a;
+}
+
+.action-group {
+    display: flex;
+    gap: 6px;
+}
+
+.action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    color: var(--gold);
+    background: rgba(255,255,255,.06);
+    transition: .2s;
+}
+
+.action-btn:hover {
+    color: #19233c;
+    background: var(--gold);
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   MODALS
+===================================== */
+
+.modal-content {
+    background: #182440;
+    color: white;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 19px;
+    box-shadow: 0 25px 70px rgba(0,0,0,.4);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border);
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.btn-close {
+    filter: invert(1);
+}
+
+.detail-section {
+    height: 100%;
+    padding: 14px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 12px;
+}
+
+.detail-label {
+    color: #91a0bf;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    margin-bottom: 7px;
+}
+
+.detail-value {
+    font-size: 11px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.customer-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.customer-large-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#f0d294,#b88b42);
+    color: #18213b;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.remark-box {
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.07);
+    border-left: 3px solid var(--gold);
+    border-radius: 9px;
+}
+
+.remark-title {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .8px;
+}
+
+.remark-text {
+    color: #e1e8f7;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+
+.timeline {
+    padding-left: 24px;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 20px 16px;
+    border-left: 1px solid rgba(215,173,96,.4);
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 2px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid #182440;
+}
+
+.timeline-title {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.timeline-date {
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+.timeline-description {
+    color: #d5deef;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+/* =====================================
+   DASHBOARD SUMMARY
+===================================== */
+
+.progress {
+    background: rgba(255,255,255,.08);
+    height: 6px;
+    border-radius: 10px;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg,#b88b42,#f1d99f);
+    border-radius: 10px;
+}
+
+.footer {
+    text-align: center;
+    color: #8c9ab6;
+    font-size: 10px;
+    padding: 30px 0 10px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media(max-width:1500px) {
+    .header-inner {
+        flex-wrap: wrap;
+    }
+
+    .top-navigation {
+        order: 3;
+        width: 100%;
+        flex-basis: 100%;
+    }
+}
+
+@media(max-width:1000px) {
+    .main-header {
+        padding: 13px 16px;
+    }
+
+    .header-inner {
+        flex-wrap: nowrap;
+    }
+
+    .top-navigation {
+        display: none;
+    }
+
+    .mobile-nav-toggle {
+        display: block;
+    }
+
+    .header-actions {
+        margin-left: auto;
+    }
+
+    .main-content {
+        padding: 23px 16px;
+    }
+}
+
+@media(max-width:600px) {
+    .brand {
+        min-width: 0;
+    }
+
+    .brand-name {
+        font-size: 11px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+    }
+
+    .brand-logo {
+        width: 39px;
+        height: 39px;
+        font-size: 20px;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .page-title {
+        font-size: 21px;
+    }
+
+    .content-card {
+        padding: 14px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-number {
+        font-size: 22px;
+    }
+}
+
+
+/* =========================================================
+   FURN ART INDIA — PREMIUM FULL GLASS UI UPGRADE
+   Visual-only enhancement. Existing HTML, data, and JS remain
+   unchanged so all CRM functionality is preserved.
+========================================================= */
+
+:root {
+    --glass-surface: rgba(255,255,255,.095);
+    --glass-surface-strong: rgba(255,255,255,.135);
+    --glass-stroke: rgba(255,255,255,.19);
+    --glass-highlight: rgba(255,255,255,.24);
+    --glass-shadow: 0 22px 65px rgba(0,0,0,.24);
+    --gold-glow: rgba(216,177,108,.22);
+}
+
+html {
+    scroll-behavior: smooth;
+    background: #0b1225;
+}
+
+body {
+    isolation: isolate;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 8% 8%, rgba(91,123,190,.34), transparent 34%),
+        radial-gradient(ellipse at 92% 18%, rgba(126,91,160,.28), transparent 31%),
+        radial-gradient(ellipse at 48% 100%, rgba(35,112,126,.20), transparent 38%),
+        linear-gradient(135deg,#091226 0%,#172846 48%,#10182e 100%);
+    background-attachment: fixed;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(2px);
+}
+
+body::before {
+    width: 440px;
+    height: 440px;
+    top: 12%;
+    left: -190px;
+    background: radial-gradient(circle,rgba(91,132,206,.16),transparent 68%);
+    animation: glassFloatOne 18s ease-in-out infinite alternate;
+}
+
+body::after {
+    width: 520px;
+    height: 520px;
+    right: -220px;
+    bottom: -120px;
+    background: radial-gradient(circle,rgba(201,157,91,.13),transparent 68%);
+    animation: glassFloatTwo 22s ease-in-out infinite alternate;
+}
+
+@keyframes glassFloatOne {
+    from { transform: translate3d(0,0,0) scale(1); }
+    to { transform: translate3d(90px,55px,0) scale(1.16); }
+}
+@keyframes glassFloatTwo {
+    from { transform: translate3d(0,0,0) scale(1); }
+    to { transform: translate3d(-75px,-55px,0) scale(1.12); }
+}
+
+/* Frosted glass top bar */
+.main-header {
+    background: linear-gradient(110deg,rgba(10,18,38,.82),rgba(25,39,68,.66));
+    border-bottom: 1px solid rgba(255,255,255,.18);
+    box-shadow: 0 16px 55px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.08);
+    backdrop-filter: blur(30px) saturate(155%);
+    -webkit-backdrop-filter: blur(30px) saturate(155%);
+}
+
+.brand-logo {
+    border: 1px solid rgba(255,255,255,.45);
+    box-shadow: 0 8px 25px rgba(215,173,96,.28), inset 0 1px rgba(255,255,255,.65);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+.brand-logo:hover {
+    transform: perspective(180px) rotateY(-15deg) rotateX(9deg) translateY(-3px);
+    box-shadow: 0 14px 32px rgba(215,173,96,.38), inset 0 1px rgba(255,255,255,.7);
+}
+
+.nav-link-custom {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255,255,255,.012);
+    transition: color .28s ease, background .28s ease, border-color .28s ease,
+                transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease;
+}
+.nav-link-custom::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: linear-gradient(115deg,transparent,rgba(255,255,255,.14),transparent);
+    transform: translateX(-120%);
+    transition: transform .55s ease, opacity .25s ease;
+}
+.nav-link-custom:hover::before {
+    opacity: 1;
+    transform: translateX(120%);
+}
+.nav-link-custom:hover {
+    color: #fff;
+    background: rgba(255,255,255,.105);
+    border-color: rgba(255,255,255,.22);
+    transform: translateY(-3px) perspective(180px) rotateX(3deg);
+    box-shadow: 0 10px 24px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.13);
+}
+.nav-link-custom.active {
+    background: linear-gradient(135deg,rgba(216,177,108,.32),rgba(255,255,255,.105));
+    border-color: rgba(243,220,168,.48);
+    box-shadow: 0 8px 24px rgba(0,0,0,.2), 0 0 22px rgba(216,177,108,.10),
+                inset 0 1px rgba(255,255,255,.2);
+}
+
+.profile-box,
+.notification-btn,
+.mobile-nav-toggle,
+.mobile-nav {
+    background: rgba(255,255,255,.075);
+    border-color: rgba(255,255,255,.19);
+    box-shadow: inset 0 1px rgba(255,255,255,.08), 0 8px 25px rgba(0,0,0,.12);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+.notification-btn,
+.mobile-nav-toggle {
+    transition: .28s ease;
+}
+.notification-btn:hover,
+.mobile-nav-toggle:hover {
+    color: #fff;
+    transform: translateY(-3px);
+    background: rgba(255,255,255,.15);
+    border-color: rgba(243,220,168,.48);
+    box-shadow: 0 10px 25px rgba(0,0,0,.2),0 0 18px rgba(216,177,108,.1);
+}
+
+/* Glass stage around every page section */
+.main-content {
+    position: relative;
+    max-width: 1840px;
+    padding-top: 34px;
+    padding-bottom: 55px;
+}
+.page-section {
+    position: relative;
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,.115);
+    border-radius: 27px;
+    background: linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+    box-shadow: 0 25px 75px rgba(0,0,0,.13), inset 0 1px rgba(255,255,255,.07);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+.page-section.active {
+    animation: glassPageEnter .42s cubic-bezier(.2,.75,.25,1);
+}
+@keyframes glassPageEnter {
+    from { opacity: 0; transform: translateY(12px) scale(.995); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.page-heading {
+    padding: 4px 3px 17px;
+    border-bottom: 1px solid rgba(255,255,255,.11);
+}
+.page-title {
+    text-shadow: 0 4px 22px rgba(0,0,0,.2);
+    letter-spacing: -.7px;
+}
+.page-subtitle {
+    color: rgba(218,228,246,.72);
+}
+
+/* Stronger translucent surfaces across dashboard and CRM pages */
+.glass-card,
+.content-card,
+.stat-card {
+    background: linear-gradient(145deg,rgba(255,255,255,.135),rgba(255,255,255,.045) 58%,rgba(255,255,255,.025));
+    border: 1px solid rgba(255,255,255,.19);
+    border-radius: 21px;
+    box-shadow: 0 18px 48px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.13),
+                inset 0 -1px rgba(255,255,255,.025);
+    backdrop-filter: blur(25px) saturate(145%);
+    -webkit-backdrop-filter: blur(25px) saturate(145%);
+    transition: transform .32s cubic-bezier(.2,.8,.2,1), box-shadow .32s ease,
+                border-color .32s ease, background .32s ease;
+}
+.glass-card:hover,
+.content-card:hover {
+    border-color: rgba(243,220,168,.34);
+    box-shadow: 0 23px 58px rgba(0,0,0,.23), 0 0 25px rgba(216,177,108,.055),
+                inset 0 1px rgba(255,255,255,.18);
+}
+.stat-card {
+    min-height: 150px;
+    overflow: hidden;
+}
+.stat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(120deg,transparent 20%,rgba(255,255,255,.11) 48%,transparent 72%);
+    transform: translateX(-100%);
+    transition: transform .7s ease, opacity .3s ease;
+}
+.stat-card:hover::before {
+    opacity: 1;
+    transform: translateX(100%);
+}
+.stat-card:hover {
+    transform: perspective(900px) rotateX(2deg) rotateY(-1deg) translateY(-7px);
+    border-color: rgba(243,220,168,.42);
+    box-shadow: 0 25px 55px rgba(0,0,0,.25),0 0 24px rgba(216,177,108,.09),
+                inset 0 1px rgba(255,255,255,.2);
+}
+.stat-icon {
+    border: 1px solid rgba(243,220,168,.2);
+    background: linear-gradient(145deg,rgba(216,177,108,.24),rgba(255,255,255,.075));
+    box-shadow: inset 0 1px rgba(255,255,255,.17),0 7px 20px rgba(0,0,0,.12);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+.stat-card:hover .stat-icon {
+    transform: translateY(-2px) rotate(-5deg) scale(1.06);
+    box-shadow: 0 9px 22px rgba(216,177,108,.15),inset 0 1px rgba(255,255,255,.2);
+}
+.stat-number {
+    text-shadow: 0 4px 18px rgba(0,0,0,.18);
+}
+.content-card {
+    padding: 25px;
+}
+.section-title {
+    letter-spacing: -.2px;
+}
+
+/* Refined glass controls */
+.btn-gold {
+    border: 1px solid rgba(255,255,255,.35);
+    box-shadow: 0 8px 22px rgba(215,173,96,.2), inset 0 1px rgba(255,255,255,.55);
+    transition: transform .28s ease, box-shadow .28s ease, filter .28s ease;
+}
+.btn-gold:hover {
+    transform: translateY(-3px) scale(1.015);
+    box-shadow: 0 13px 30px rgba(215,173,96,.3), inset 0 1px rgba(255,255,255,.65);
+}
+.btn-outline-glass,
+button:not(.btn-gold):not(.btn-close),
+.form-control,
+.form-select,
+input,
+select,
+textarea {
+    transition: border-color .25s ease, background .25s ease, box-shadow .25s ease,
+                transform .25s ease;
+}
+.btn-outline-glass {
+    background: rgba(255,255,255,.075);
+    border-color: rgba(255,255,255,.2);
+    box-shadow: inset 0 1px rgba(255,255,255,.08);
+}
+.btn-outline-glass:hover {
+    background: rgba(255,255,255,.15);
+    border-color: rgba(243,220,168,.55);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+}
+.form-control,
+.form-select,
+input,
+select,
+textarea {
+    color: #fff;
+    background-color: rgba(255,255,255,.075);
+    border-color: rgba(255,255,255,.18);
+    border-radius: 11px;
+}
+.form-control:focus,
+.form-select:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    color: #fff;
+    background-color: rgba(255,255,255,.105);
+    border-color: rgba(243,220,168,.58);
+    box-shadow: 0 0 0 .2rem rgba(216,177,108,.12),0 7px 20px rgba(0,0,0,.12);
+}
+.form-control::placeholder,
+input::placeholder,
+textarea::placeholder {
+    color: rgba(218,228,246,.48);
+}
+option {
+    color: #18233d;
+    background: #eef1f7;
+}
+
+/* Tables become translucent panels with polished row hover */
+.table-responsive {
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 15px;
+    background: rgba(255,255,255,.025);
+    overflow-x: auto;
+}
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: rgba(245,247,252,.9);
+    --bs-table-border-color: rgba(255,255,255,.09);
+    margin-bottom: 0;
+}
+.table thead th {
+    background: rgba(255,255,255,.075);
+    color: #f3dca8;
+    border-bottom: 1px solid rgba(255,255,255,.17);
+}
+.table tbody td {
+    background: transparent;
+    border-color: rgba(255,255,255,.075);
+}
+.table tbody tr {
+    transition: background .22s ease, transform .22s ease;
+}
+.table tbody tr:hover td {
+    background: rgba(255,255,255,.075);
+}
+.lead-row:hover {
+    background: rgba(255,255,255,.075);
+}
+
+/* Modal windows also use the same premium glass language */
+.modal-content {
+    color: #fff;
+    background: linear-gradient(145deg,rgba(31,47,77,.96),rgba(13,23,45,.96));
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 22px;
+    box-shadow: 0 30px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.12);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+}
+.modal-header,
+.modal-footer {
+    border-color: rgba(255,255,255,.13);
+}
+.modal-backdrop.show {
+    opacity: .72;
+    backdrop-filter: blur(5px);
+}
+
+/* Scrollbars and focus accessibility */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(216,177,108,.55) rgba(255,255,255,.045);
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: rgba(255,255,255,.035); border-radius: 20px; }
+*::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg,rgba(243,220,168,.7),rgba(184,138,64,.65));
+    border-radius: 20px;
+}
+:focus-visible {
+    outline: 2px solid rgba(243,220,168,.85);
+    outline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+    .page-section {
+        padding: 19px;
+        border-radius: 22px;
+    }
+    .main-content { padding-top: 22px; }
+}
+@media (max-width: 600px) {
+    .page-section {
+        padding: 14px;
+        border-radius: 18px;
+    }
+    .content-card { padding: 16px; }
+    .stat-card { min-height: 125px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+
+/* CALL REMARK SAVE / LOCK CONTROLS */
+.call-remark-editor {
+    height: 100%;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 13px;
+    background: rgba(255,255,255,.035);
+}
+.remark-saved-time {
+    display: inline-block;
+    color: #79e0b3;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: right;
+}
+.call-remark-editor.is-locked {
+    border-color: rgba(114,223,178,.32);
+    background: rgba(55,202,151,.055);
+}
+.call-remark-editor textarea[readonly] {
+    opacity: .88;
+    cursor: not-allowed;
+    border-color: rgba(114,223,178,.28);
+}
+.call-remark-editor .btn:disabled {
+    opacity: .72;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   FURN ART INDIA — BLUE FROSTED GLASS BACKGROUND
+   Embedded image keeps this a single, portable HTML file.
+========================================================= */
+html, body {
+    min-height: 100%;
+}
+body {
+    background-color: #c9dce8 !important;
+    background-image:
+        linear-gradient(135deg, rgba(13,31,53,.30), rgba(37,79,105,.16) 48%, rgba(7,25,43,.34)),
+        url("data:image/webp;base64,UklGRroPAABXRUJQVlA4WAoAAAAgAAAA6wAAogEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggzA0AANBbAJ0BKuwAowE+bTSVSKQlsy4ksNm6YA2JZ26C/8CBL+vL9AyUlpL8eQ4S+cv4dvmjxm9jSe4Oup5XAyM/WVqf6qjCNVVZVPnz3xSG7wzU05VrgREqhtg7Cpb+ZknVZqj4oMjzpiCcZiP1eciH9RGhmVan1yFoPi791OUg4gsMO/L/f6/OOogzR9XX91M/hmLA45jI+zSSi8Q0XcSPA6SLnCjStjvwgn336pxm5v156wWhCM9Sfdrghwlj00q13Dzn9GThMpNEL2rY9DhXOajHMumzjbkkD33zV+PP+l5rKsh9LELPGvoROu1ADKTKbKaWVhR2cvQPWvyXA5hgSRotxnmYtgf4QaTddVxKRey7fSa6P8GHFfe1l/xnhVQ3pSND8TCFD0AwP8DMLY4SWt8ebzj23YYxFSRenou3dzUrvuY2mqjYmkwKcn4v7m/B5niSj+tkJ4/91GLULRIQRy5HT5Q73dwK7dEtK/TJfQI59WUtJ4dJrGFOgKaRVc1lvVlZICIkKc+GuZijioDp068iGfHwa3K40TvWfPR2pdZQeBggiPp6SW3kBJl+/1J3+FIOTHP3UcPKbRC4NxIFWNM0XVxT1Znn3MZu9UKcCTayePZyzITVod2PDe1C1szYqIFqj4ri+1BxAv3ZmOzelf2lqDiEc8yggxZ6VE3fi04Mx5igiD5l2AFd0FJqYIRBcd9hSI84lLYpnEfr7pTPNTDW0JuAZjSEdhE9IgWvGwa+QJc7ez8uKx4Xwo4ktWj2y4mjAbrwiHI/aw4Dj/cHdQAYBbt3t/LDJtcfnr3+PG1KRfE5+4gIGB34N1YyeZ6RmoA7BAXOLbr5eh+EYzXbUokrgMu80CITUML2oTVb8UJmU5Bt41b55xjlf2sg0NKLtSx+ChZkpcYU7xPJJq0xxOIoiGpkvbNx7Ri2J2bjUdl7S2MQRjn5Fje9IXBQal/UkByGdCGsIA5qLyS4rmtAtiNE4aySq6QAAP76U4pna1LhmrgZ3lCFQJsjcVNjYNOFe+cGSPrNBu0GnDkWenUqEM9XT36kythsbHoYue64dhfiBYJsApOVT4iw/OuM6UQM/QvuPE+Pz98L0nq56hVo6aO1U4PdOuDVUDI1iPXMTytJDc6WWuPAFytB74XDwCdBXv6MbbbzCxTLZIwY0Ad02919u+B5dtqYqTuXA4ggiUowUwtqElO3bQKog+IAKuwnLk+QwRY9Zp9+3OMN3/e4pUOJGlZwU3wqL/+ZCoU5vQP84E2P0yAsDhPRsqfUQhhMYTj/VeWEKEYcsi+akiK5FHEk9AK1Ax9MK/4T5SGFt37E+BFjt+KqzVbt/G/AcNLDurhIxIhmYCu2rasoqdn2QsqrCHEsVDT6bNPJjn2HaWPZpczyy39Ln/srvSXHo+2VnmHNv4/dmU1i544DpwkVyvAF2VME5co2nuFJjax4Dn64tL3qPR0f+VHEb1qpvMxUf1fK+hpg1AsD9BCaCzdLdCNjeamnfMed0xDNsVWU9Bpa8Xi8gME+nmT9VddanY6T1t66uOl39CuzOdodpq/DO3CHNe10om6GWrSD7e5ojXP8XwGVlUq0OQLO7658L4k1AZ/JDr8hyQt7TTxmf2TmXahg+vEMe19cLv9BWVeI5hcwlAPviCHM/5q2bxx42RxbbTLIMRASj7z34vJI5569q3df7/Sh/6IVpcAqUBk1IpglNn/iyn0XlvwgR/A3MiOe56CtwAPYJgYwx4s75eNAvHOOXxdZhgk0xzFFe6O0J7yIkvVSU5+G95E/HCZq36qG6Z5oIpOlljz5YZ+Bl5jjUKQ+/WhvFBR2qwbq5agZbH8ol/fQmc2ylTQnT1bnu/K63jTeqXXJ13drFH7Rkh1oX1Zb9Fju5gvbpJeGSdcA57ic2k9oc7E5N2e/SeDVLP29+KCbu+wIxYMPGQZJBfXcN1HKDEwvaX5fJDvbYT4dNolNL7ehj0Od90IbZmt0z9ll0F1MszK3ktF5sfkJ+tRlDfbcTKlQrrtVdyyUlkI65BEKqpnWlqDPUof4PdhBZd74OYF3T07h/bI1faJjamKodvsjshg/Dm8yyTFGEE1x5MQtoi5fYm2rrFxbipA4iAqt2YASlzAZfYGu20jGtPq+V1JnFpWk111DpZR6BOskUUJYIMTsh0w6KiULqebnotxnf5Jxu8MxlwhIG1ejLdq3pWLfAJni3WPvTW5HAqAvWZ6tCAzmRXY10zGnNw70+jeOJBSM7MDZxoXWPgnfXG3uQZfKuiBgWz4IkdCQpwJisBkaaP68MIDA/zc6VBxniqprg8z5vtMrrMhsWi0XFpndinjncolxKNopvuHEkBlAghiRv49y7TVssKadCmms15AN4gav7lNV+u/VjrC97FPAd7UK82zyfn3J+6vLkIw1hAfhK9wg/GcCcptLOgSfMTa6q6ALDtvooOjH0M2KPbkRPe3YaGQ9Ozrlic3ihk4wjhtcEL33VYNU2M9Oup3utjes+02Fwm/635zV40bWWsCkLOlt5vr7zIV2JD5EMROuKJ/wg59QsVSc1TezIdXiIgNu+7c53wLv2LNLt4nsbrgCMwB2VLUyz08oZ6YPCi4IywQfaJnhxTOZ5RMo7Ef54qtWKRlLM5E2H1VKal3iazMTtBl+080HrpaWmvTyPrnDlVmkYC7FUegIu4xCX3Cn29S/I7KVzXiNfMQIe25cbcSzAIXVHOTBogxu8OIUxSXB5w07OxuObONKgpS+8IL6RXFK98Bg6NCAZcrkYBe6Zvuan6Rv1185M4qZ0PWmm0S4B2HpHW36yU8JPEm841RbBvFs4QdxQ5K5rWkn46oOVTWnNYFOUtMC/IOtWa+R0lOph4XRSG96Dj4SU9+ZlRSpmrXlJgVq55zH97Ie/gByeIEd7CFbkbuy63AUDCPARtPHtKVjQRdDTxAB1dixX1+QaGYbt+6CGyOttnvV92UMwzJkOmMynMEXaJmy0g1sp+fXN7BnlaeK9QmfhnRKO0aBYMeo6I2NRCky1mC9oqEV1IHdO6mt0SUEat/DrgNQDCQZ1cuXdKgAn4Eh21Mmmte8SF4ntB2VnI2PBC79BqOwc/i5haQ6BfxyLoCfVGARjCyZeK9frpL/a73Vdzfnqedhm3XvEzt8Ip8/t62nisgKVXc1n+rA3bun4lwdDh/8XyAKXNeu6PzgE65XY9MwFpaxSnowZdcnjzUXN0ELPW1rbzW9tx2T6cTSk5PY1S4U/fGYWxYt9cIyBqIsCg4PaupvwGEQq5zYcAJUGt/Q36EaJ9/ZIO/FIIbmEDXjNQ+2gqLLuMqXiUCv/0F0uS/dsNjBMPW2vH8snTqfAHcbkMx9/7STTJCeD3Zk3G9iU7uGI9a7MDVEAaZOYCnTgk7YGoOQ0mUdL5eARaw9CUVD8kJ7bahwji6Phd746TWmwNIzmmtaxZUAsIH29V936mu07sbpdQqMwnkGegSf5R5TbTEfaZXu/CaYUWi15DpTGwm8NnLoebdiLxzUbrVK9/ula9imDLuPG5QGJ5cPTdEWd/Q5CGJtRlGrX2qw5Ka0aLiVkpks4jdlRJG94vHU0/a6F+A4H8PB8N/n7ZXRSLzFS1vLdItBXS8j3neYwneduhWKE+pKCBYDNpUT5/Wcv2mtT0KsuMyLLQPpXahuGCbosaDr07e2IlRXEHYTd0jti5sCBYTMvxqLm8slQUIy0Q5TTfSt0QtZyg5TQeTz1MJiid5i6KF9SjsKf6CaGJ4/IwCV2t6hVvGj9P4ZDqJRFK8buC5yPDT7oIv8x+/2cOsPCYIPwmMO10hrYEqLIdvZl7LKiZaJkI63Xea0+ZszgqEwDnhNQwDvaedmzusn/0pGS+U9sEKp6izUZecsImWLfESgOsrCZWY0Bg4GYUl8pRkzhGb4hZzjfq9qGocsFTx1DEk0SBc0RipcT4USHEnKLN9wEFBysFXpMOcW8Raw8QW1N107Arx4fveDVCj6jKxTyF4zAU+zLjO4VVQBsNpwpVxLNM6yssd8QwzMGw0gPbsLtEH5RhiKHSnxY92EgL7rYwyN1kHJom1sPXTlI9Pzw/OS0nMBhktnAQApG01cdPDxhpu3pyDcU8AvqH0cRdxLUS977jF6d3VwShQ3BsdVk23yvFJDgn3uwasd241Q/Dk8QULDFTbxJRE3PXGKAmpkiUceyTUbT8iDInNI9M/wrklLKva+QoGK5fqJ+C/T8NmacrBiS0wAqkXNyxWe+BX4WqhaLo8RmUcDbX3SD0FHepfmttxrzuaCeE0XUHkd7acqoeD8cqZu0dB9wYJyeGf7MXV6fMAuzuLTzvbMd3BjcociNPk/5sXjMtG0+hWYNbpJsGVef5Lw5DKpGz/Soe5tpMWEHEYzQM5spa1QHqpltIL/+dcKHv2jEKmjk2XChF4htBJqizCgEQhVq/1QLadM6GTNNGlrB9p1GvFi4LvvFlXp07AQ8Xl88LNCLLU5YsK8hV/qETn7Bd60EYMSS8Sox03FtI33IZQ+x4OYRNBeoD65ieBK8DkAiclBodDOZ+8nSeL0+gorSfUPVHXd3j6zDq+Ex3ip3es2WK8+ag4vqp5UOqj1VGE3frWIwfCwXAofgNZR8eomyeei3U3vTQhbOmXHxJVLX8jLNYNiJaGnsyCDt1D8TcLQNI9JD/xHl/WLyKtuvj+iJjpLv9Y0eAADJCFhqf+46E8xFpNDCTeHZ0tgAAA=") !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+body::before {
+    background: radial-gradient(circle, rgba(178,224,245,.20), transparent 70%) !important;
+}
+body::after {
+    background: radial-gradient(circle, rgba(119,177,205,.16), transparent 70%) !important;
+}
+/* Keep the dashboard surfaces translucent so the background remains visible. */
+.main-header {
+    background: rgba(15,39,61,.43) !important;
+    backdrop-filter: blur(30px) saturate(155%) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(155%) !important;
+}
+.page-section {
+    background: linear-gradient(145deg, rgba(224,244,255,.13), rgba(164,207,229,.055)) !important;
+    border-color: rgba(235,249,255,.22) !important;
+    backdrop-filter: blur(13px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(13px) saturate(145%) !important;
+}
+.glass-card, .content-card, .stat-card {
+    background: linear-gradient(145deg, rgba(222,243,255,.20), rgba(171,211,232,.075) 58%, rgba(133,181,207,.045)) !important;
+    border-color: rgba(239,250,255,.27) !important;
+    box-shadow: 0 18px 48px rgba(4,22,39,.19), inset 0 1px rgba(255,255,255,.28), inset 0 -1px rgba(255,255,255,.05) !important;
+    backdrop-filter: blur(22px) saturate(155%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
+}
+.profile-box, .notification-btn, .mobile-nav-toggle, .mobile-nav {
+    background: rgba(219,241,252,.13) !important;
+    backdrop-filter: blur(18px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+}
+
+
+
+/* =========================================================
+   PERFORMANCE + LEGIBLE FROSTED GLASS PATCH
+   Keeps the existing CRM layout, IDs, data and workflows.
+========================================================= */
+:root {
+    --glass-modal-bg: rgba(15, 29, 51, .78);
+    --glass-modal-border: rgba(225, 241, 255, .30);
+    --field-bg: rgba(8, 20, 39, .48);
+    --field-text: #f8fbff;
+    --field-muted: #c4d1e4;
+}
+
+/* Keep the existing cool-blue theme, while improving contrast. */
+body {
+    color: #f7faff;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+.muted, .text-muted, .form-text, .form-label,
+.modal .muted, .modal label {
+    color: #d0dced !important;
+}
+.page-title, .section-title, .card-title,
+.modal-title, .modal h1, .modal h2, .modal h3,
+.modal h4, .modal h5, .modal h6 {
+    color: #ffffff;
+}
+
+/* Frosted glass on every Bootstrap popup/modal and its inner surfaces. */
+.modal-content,
+.modal-dialog .modal-content {
+    color: #f8fbff !important;
+    background:
+        linear-gradient(145deg, rgba(32, 55, 82, .82), rgba(10, 24, 45, .84)) !important;
+    border: 1px solid var(--glass-modal-border) !important;
+    border-radius: 22px !important;
+    box-shadow:
+        0 28px 80px rgba(0, 0, 0, .48),
+        inset 0 1px 0 rgba(255, 255, 255, .20) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
+    backdrop-filter: blur(24px) saturate(155%);
+    overflow: hidden;
+}
+.modal-header, .modal-footer {
+    background: rgba(222, 239, 255, .055) !important;
+    border-color: rgba(235, 245, 255, .17) !important;
+}
+.modal-body {
+    color: #f2f6fc !important;
+}
+.modal-backdrop.show {
+    opacity: .66 !important;
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+}
+.modal .card, .modal .glass-card, .modal .detail-section,
+.modal .call-remark-editor, .modal .customer-profile-header {
+    background-color: rgba(218, 237, 255, .075) !important;
+    border-color: rgba(235, 246, 255, .19) !important;
+}
+.dropdown-menu, .popover, .offcanvas {
+    color: #f8fbff !important;
+    background: rgba(16, 32, 55, .88) !important;
+    border: 1px solid rgba(225, 241, 255, .28) !important;
+    box-shadow: 0 20px 55px rgba(0,0,0,.38) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+}
+.dropdown-item { color: #edf4ff !important; }
+.dropdown-item:hover, .dropdown-item:focus {
+    color: #fff !important;
+    background: rgba(255,255,255,.13) !important;
+}
+
+/* Form controls: darker glass makes text and placeholders easy to read. */
+.form-control, .form-select,
+.modal .form-control, .modal .form-select,
+.modal input:not([type="checkbox"]):not([type="radio"]),
+.modal select, .modal textarea,
+input.form-control, textarea.form-control, select.form-select {
+    min-height: 42px;
+    color: var(--field-text) !important;
+    background-color: var(--field-bg) !important;
+    border: 1px solid rgba(221, 237, 255, .29) !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    line-height: 1.45;
+    border-radius: 11px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
+}
+textarea.form-control, .modal textarea { min-height: 92px; }
+.form-control::placeholder, input::placeholder,
+textarea::placeholder, .modal .form-control::placeholder {
+    color: #c1cfe2 !important;
+    opacity: 1 !important;
+}
+.form-control:focus, .form-select:focus,
+.modal .form-control:focus, .modal .form-select:focus,
+.modal input:focus, .modal textarea:focus {
+    color: #fff !important;
+    background-color: rgba(8, 20, 39, .72) !important;
+    border-color: rgba(243, 220, 168, .85) !important;
+    box-shadow: 0 0 0 .2rem rgba(216,177,108,.20) !important;
+}
+.form-select option, .modal option {
+    color: #17243a !important;
+    background: #f4f7fb !important;
+}
+.form-label, .modal .form-label,
+.modal label:not(.form-check-label) {
+    color: #f0f5fc !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    letter-spacing: .1px;
+}
+.form-check-label { color: #edf3fc !important; }
+.form-check-input {
+    background-color: rgba(8,20,39,.65);
+    border-color: rgba(221,237,255,.45);
+}
+.modal .btn-close { filter: invert(1) grayscale(1) brightness(1.8); }
+
+/* Make compact existing typography readable without changing the layout. */
+.modal p, .modal span, .modal td, .modal th,
+.modal .small, .modal small, .modal .form-text {
+    color: #e2ebf7;
+}
+.modal .text-dark, .modal .text-body {
+    color: #f4f7fc !important;
+}
+.modal .text-secondary { color: #cbd8e9 !important; }
+
+/* Faster, calmer interactions: avoid animating large shadows and transforms. */
+*, *::before, *::after {
+    scroll-behavior: auto;
+}
+.btn, .action-btn, .nav-link, .dropdown-item,
+.form-control, .form-select, .glass-card, .stat-card {
+    transition: color .14s ease, background-color .14s ease,
+                border-color .14s ease, box-shadow .14s ease !important;
+}
+.stat-card:hover, .glass-card:hover, .content-card:hover {
+    transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+@media (max-width: 768px) {
+    .modal-dialog { margin: .6rem; }
+    .modal-body { padding: 16px !important; }
+    .modal-header, .modal-footer { padding: 14px 16px !important; }
+    .modal-content { border-radius: 17px !important; }
+}
+
+
+
+/* =========================================================
+   FURN ART INDIA — SIGNATURE GRAPHITE & JADE BACKGROUND
+   A refined architectural palette: deep graphite, muted jade,
+   and a restrained warm-bronze glow. Layout and CRM logic untouched.
+========================================================= */
+html, body {
+    min-height: 100%;
+    background: #101b1c !important;
+}
+body {
+    background-color: #101b1c !important;
+    background-image:
+        radial-gradient(ellipse at 8% 12%, rgba(70, 135, 119, .25), transparent 36%),
+        radial-gradient(ellipse at 94% 18%, rgba(103, 126, 111, .16), transparent 32%),
+        radial-gradient(ellipse at 78% 100%, rgba(176, 133, 76, .13), transparent 37%),
+        linear-gradient(132deg, #101b1c 0%, #1b2b2a 48%, #142020 100%) !important;
+    background-position: center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+body::before {
+    background: radial-gradient(circle, rgba(91, 166, 143, .19), transparent 69%) !important;
+    opacity: .42 !important;
+}
+body::after {
+    background: radial-gradient(circle, rgba(202, 160, 99, .15), transparent 69%) !important;
+    opacity: .38 !important;
+}
+
+
+/* =========================================================
+   FURN ART INDIA — SPEED & RESPONSIVENESS PATCH
+   Keeps the Signature Graphite/Jade look while making hover,
+   navigation and glass surfaces lighter to render.
+========================================================= */
+:root {
+    --fast-ease: cubic-bezier(.2,.7,.25,1);
+}
+
+/* Reduce costly backdrop sampling while preserving the glass effect. */
+.main-header,
+.profile-box,
+.notification-btn,
+.mobile-nav-toggle,
+.mobile-nav {
+    -webkit-backdrop-filter: blur(14px) saturate(125%) !important;
+    backdrop-filter: blur(14px) saturate(125%) !important;
+}
+.page-section,
+.glass-card,
+.content-card,
+.stat-card {
+    -webkit-backdrop-filter: blur(10px) saturate(120%) !important;
+    backdrop-filter: blur(10px) saturate(120%) !important;
+}
+.modal-content {
+    -webkit-backdrop-filter: blur(16px) saturate(125%) !important;
+    backdrop-filter: blur(16px) saturate(125%) !important;
+}
+
+/* Short, consistent transitions: no transition: all. */
+.nav-link-custom,
+.brand-logo,
+.notification-btn,
+.mobile-nav-toggle,
+.glass-card,
+.content-card,
+.stat-card,
+.stat-icon,
+.btn-gold,
+.btn-outline-glass,
+.action-btn,
+.table tbody tr,
+.form-control,
+.form-select,
+input,
+select,
+textarea {
+    transition-property: transform, color, background-color, border-color, box-shadow !important;
+    transition-duration: 140ms !important;
+    transition-timing-function: var(--fast-ease) !important;
+}
+
+.nav-link-custom:hover,
+.notification-btn:hover,
+.mobile-nav-toggle:hover,
+.btn-outline-glass:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 5px 14px rgba(0,0,0,.16) !important;
+}
+.brand-logo:hover {
+    transform: translateY(-1px) !important;
+}
+.glass-card:hover,
+.content-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.17), inset 0 1px rgba(255,255,255,.14) !important;
+}
+.stat-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 14px 30px rgba(0,0,0,.19), inset 0 1px rgba(255,255,255,.16) !important;
+}
+.stat-card:hover .stat-icon {
+    transform: translateY(-1px) scale(1.025) !important;
+}
+.btn-gold:hover {
+    transform: translateY(-1px) !important;
+}
+
+/* Remove sweeping shine animations that trigger large repaint regions. */
+.nav-link-custom::before,
+.stat-card::before {
+    display: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Avoid animating expensive shadows and filters on hover. */
+.glass-card,
+.content-card,
+.stat-card,
+.nav-link-custom,
+.btn-gold,
+.btn-outline-glass {
+    will-change: auto;
+}
+
+/* Keep tables responsive and make row hover inexpensive. */
+.table tbody tr,
+.table tbody tr:hover td,
+.lead-row:hover {
+    transition: background-color 110ms ease !important;
+    transform: none !important;
+}
+
+/* Limit motion for devices that prefer less motion and touch screens. */
+@media (hover: none), (pointer: coarse) {
+    .nav-link-custom:hover,
+    .brand-logo:hover,
+    .notification-btn:hover,
+    .mobile-nav-toggle:hover,
+    .glass-card:hover,
+    .content-card:hover,
+    .stat-card:hover,
+    .btn-gold:hover,
+    .btn-outline-glass:hover {
+        transform: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =====================================================
+   AI SALES AGENT — INTEGRATION-READY UI
+===================================================== */
+.agent-customer-panel { background:rgba(255,255,255,.055); border:1px solid rgba(216,177,108,.28); border-radius:16px; padding:18px; }
+.agent-status-pill { display:inline-flex; align-items:center; padding:6px 11px; border-radius:30px; font-size:10px; font-weight:700; color:#f3dca8; background:rgba(216,177,108,.12); border:1px solid rgba(216,177,108,.25); }
+.agent-inline-note { color:#c1cde0; font-size:11px; line-height:1.55; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.09); padding:10px 12px; border-radius:10px; }
+.agent-consent-label { display:flex; gap:8px; align-items:center; color:#dce5f4; font-size:11px; line-height:1.4; }
+.agent-consent-label input { accent-color:#d8b16c; width:16px; height:16px; flex:0 0 auto; }
+.agent-stat-number { font-size:30px; font-weight:800; color:#f3dca8; margin-top:8px; }
+.agent-channel-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.07); color:#e8edf7; font-size:12px; }
+.agent-channel-row i { color:var(--gold); margin-right:8px; }
+.agent-api-state { color:#c5d0e3; font-size:10px; white-space:nowrap; }
+.agent-queue-item { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.07); }
+.agent-queue-item:last-child { border-bottom:0; }
+.agent-queue-title { font-size:12px; font-weight:700; color:#fff; }
+.agent-queue-meta { font-size:10px; color:#b6c4db; margin-top:4px; }
+.agent-queue-empty { color:#b6c4db; font-size:12px; padding:8px 0; }
+#agent .form-control, #agent .form-select, #customerModal .agent-customer-panel .form-control, #customerModal .agent-customer-panel .form-select { background:rgba(9,17,34,.58); color:#f7f9ff; border-color:rgba(255,255,255,.16); }
+#agent .form-control::placeholder, #customerModal .agent-customer-panel .form-control::placeholder { color:#9eacc4; }
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================
+     TOP HEADER
+===================================== -->
+
+<header class="main-header">
+
+    <div class="header-inner">
+
+        <div class="brand">
+
+            <div class="brand-logo">F</div>
+
+            <div>
+                <div class="brand-name">FURN ART INDIA</div>
+                <div class="brand-tagline">Furniture That Tells a Story</div>
+            </div>
+
+        </div>
+
+        <!-- DESKTOP NAVIGATION -->
+
+        <nav class="top-navigation" id="desktopNavigation">
+
+            <a class="nav-link-custom active" data-page="dashboard">
+                <i class="bi bi-grid"></i> Dashboard
+            </a>
+
+            <a class="nav-link-custom" data-page="leads">
+                <i class="bi bi-person-lines-fill"></i> Leads
+            </a>
+
+            <a class="nav-link-custom" data-page="clients">
+                <i class="bi bi-people"></i> Clients
+            </a>
+
+            <a class="nav-link-custom" data-page="events">
+                <i class="bi bi-calendar-event"></i> Events
+            </a>
+
+            <a class="nav-link-custom" data-page="todo">
+                <i class="bi bi-check2-square"></i> To Do
+            </a>
+
+            <a class="nav-link-custom" data-page="tasks">
+                <i class="bi bi-list-task"></i> Tasks
+            </a>
+
+            <a class="nav-link-custom" data-page="notes">
+                <i class="bi bi-journal-text"></i> Notes
+            </a>
+
+            <a class="nav-link-custom" data-page="reports">
+                <i class="bi bi-bar-chart"></i> Reports
+            </a>
+
+            <a class="nav-link-custom" data-page="messages">
+                <i class="bi bi-chat-dots"></i> Message
+            </a>
+
+            <a class="nav-link-custom" data-page="agent">
+                <i class="bi bi-robot"></i> AI Agent
+            </a>
+
+            <a class="nav-link-custom" data-page="settings">
+                <i class="bi bi-gear"></i> Settings
+            </a>
+
+            <a class="nav-link-custom" data-page="sale">
+                <i class="bi bi-cart-check"></i> Sale
+            </a>
+
+            <a class="nav-link-custom" data-page="prospects">
+                <i class="bi bi-person-plus"></i> Prospects
+            </a>
+
+            <a class="nav-link-custom" data-page="accounts">
+                <i class="bi bi-building"></i> Accounts
+            </a>
+
+        </nav>
+
+        <!-- HEADER ACTIONS -->
+
+        <div class="header-actions">
+
+            <button class="notification-btn" title="Notifications">
+                <i class="bi bi-bell"></i>
+                <span class="notification-dot"></span>
+            </button>
+
+            <div class="profile-box">
+
+                <div class="profile-avatar">FA</div>
+
+                <div class="profile-info">
+                    <div class="profile-name">Administrator</div>
+                    <div class="profile-role">CRM Admin</div>
+                </div>
+
+                <i class="bi bi-chevron-down muted"></i>
+
+            </div>
+
+            <button class="mobile-nav-toggle" onclick="toggleMobileNav()">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- MOBILE NAVIGATION -->
+
+    <nav class="mobile-nav" id="mobileNavigation">
+
+        <a class="nav-link-custom active" data-page="dashboard"><i class="bi bi-grid"></i> Dashboard</a>
+        <a class="nav-link-custom" data-page="leads"><i class="bi bi-person-lines-fill"></i> Leads</a>
+        <a class="nav-link-custom" data-page="clients"><i class="bi bi-people"></i> Clients</a>
+        <a class="nav-link-custom" data-page="events"><i class="bi bi-calendar-event"></i> Events</a>
+        <a class="nav-link-custom" data-page="todo"><i class="bi bi-check2-square"></i> To Do</a>
+        <a class="nav-link-custom" data-page="tasks"><i class="bi bi-list-task"></i> Tasks</a>
+        <a class="nav-link-custom" data-page="notes"><i class="bi bi-journal-text"></i> Notes</a>
+        <a class="nav-link-custom" data-page="reports"><i class="bi bi-bar-chart"></i> Reports</a>
+        <a class="nav-link-custom" data-page="messages"><i class="bi bi-chat-dots"></i> Message</a>
+        <a class="nav-link-custom" data-page="agent"><i class="bi bi-robot"></i> AI Agent</a>
+        <a class="nav-link-custom" data-page="settings"><i class="bi bi-gear"></i> Settings</a>
+        <a class="nav-link-custom" data-page="sale"><i class="bi bi-cart-check"></i> Sale</a>
+        <a class="nav-link-custom" data-page="prospects"><i class="bi bi-person-plus"></i> Prospects</a>
+        <a class="nav-link-custom" data-page="accounts"><i class="bi bi-building"></i> Accounts</a>
+
+    </nav>
+
+</header>
+
+<!-- =====================================
+     MAIN CONTENT
+===================================== -->
+
+<main class="main-content">
+
+<!-- =====================================
+     DASHBOARD
+===================================== -->
+
+<section class="page-section active" id="dashboard">
+
+    <div class="page-heading">
+
+        <div>
+            <h1 class="page-title">Dashboard Overview</h1>
+            <div class="page-subtitle">
+                Welcome back! Here's your FURN ART INDIA business overview.
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button class="btn btn-outline-glass">
+                <i class="bi bi-calendar3 me-1"></i> Today
+            </button>
+
+            <button class="btn btn-gold" onclick="showPage('leads')">
+                <i class="bi bi-plus-lg me-1"></i> New Lead
+            </button>
+        </div>
+
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-6 col-xl-3">
+            <div class="glass-card stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="stat-label">Total Leads</div>
+                    <div class="stat-icon"><i class="bi bi-person-lines-fill"></i></div>
+                </div>
+
+                <div class="stat-number" id="dashboardTotalLeads">0</div>
+                <div class="stat-change">Customer enquiries</div>
+
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="glass-card stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="stat-label">New Leads</div>
+                    <div class="stat-icon"><i class="bi bi-person-plus"></i></div>
+                </div>
+
+                <div class="stat-number" id="dashboardNewLeads">0</div>
+                <div class="stat-change">Awaiting contact</div>
+
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="glass-card stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="stat-label">Qualified Leads</div>
+                    <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+                </div>
+
+                <div class="stat-number" id="dashboardQualifiedLeads">0</div>
+                <div class="stat-change">Potential customers</div>
+
+            </div>
+        </div>
+
+        <div class="col-6 col-xl-3">
+            <div class="glass-card stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="stat-label">Converted Leads</div>
+                    <div class="stat-icon"><i class="bi bi-trophy"></i></div>
+                </div>
+
+                <div class="stat-number" id="dashboardConvertedLeads">0</div>
+                <div class="stat-change">Successful sales</div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row g-3 mt-2">
+
+        <div class="col-xl-8">
+
+            <div class="glass-card content-card">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <div>
+                        <div class="section-title">Recent Leads</div>
+                        <div class="muted mt-1">Latest customer enquiries</div>
+                    </div>
+
+                    <button class="btn btn-gold btn-sm" onclick="showPage('leads')">
+                        View All
+                    </button>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table">
+
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Status</th>
+                                <th>Follow-up</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentLeadsBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-xl-4">
+
+            <div class="glass-card content-card">
+
+                <div class="section-title">Lead Summary</div>
+                <div class="muted mt-1 mb-4">Lead status distribution</div>
+
+                <div id="leadSummary"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row g-3 mt-2">
+
+        <div class="col-md-4">
+            <div class="glass-card content-card">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="stat-icon"><i class="bi bi-calendar-check"></i></div>
+                    <div>
+                        <div class="section-title">Follow-ups</div>
+                        <div class="muted mt-1" id="followupCount">0 pending follow-ups</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="glass-card content-card">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="stat-icon"><i class="bi bi-chat-dots"></i></div>
+                    <div>
+                        <div class="section-title">Customer Enquiries</div>
+                        <div class="muted mt-1">Manage all customer communication</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="glass-card content-card">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="stat-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                    <div>
+                        <div class="section-title">Sales Opportunities</div>
+                        <div class="muted mt-1" id="opportunityCount">0 active opportunities</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     LEADS
+===================================== -->
+
+<section class="page-section" id="leads">
+
+    <div class="page-heading">
+
+        <div>
+            <h1 class="page-title">Lead Management</h1>
+            <div class="page-subtitle">
+                Manage and track all FURN ART INDIA customer enquiries.
+            </div>
+        </div>
+
+        <button class="btn btn-gold" onclick="openAddLeadModal()">
+            <i class="bi bi-plus-lg me-1"></i> Add New Lead
+        </button>
+
+    </div>
+
+    <div class="row g-3 mb-3">
+
+        <div class="col-6 col-lg-3">
+            <div class="glass-card p-3">
+                <div class="muted">Total Leads</div>
+                <div class="fs-3 fw-bold mt-1" id="leadTotalCount">0</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="glass-card p-3">
+                <div class="muted">New Enquiries</div>
+                <div class="fs-3 fw-bold mt-1" id="leadNewCount">0</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="glass-card p-3">
+                <div class="muted">In Progress</div>
+                <div class="fs-3 fw-bold mt-1" id="leadProgressCount">0</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="glass-card p-3">
+                <div class="muted">Converted</div>
+                <div class="fs-3 fw-bold mt-1" id="leadConvertedCount">0</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="glass-card content-card">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+            <div>
+                <div class="section-title">All Customer Leads</div>
+                <div class="muted mt-1">
+                    Click a customer row or Eye icon to view full details.
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-glass btn-sm" onclick="exportLeads()">
+                    <i class="bi bi-download me-1"></i> Export CSV
+                </button>
+            </div>
+
+        </div>
+
+        <!-- SEARCH AND FILTERS -->
+
+        <div class="row g-2 mb-3">
+
+            <div class="col-lg-4">
+                <input
+                    class="form-control"
+                    id="searchLead"
+                    placeholder="Search customer name, ID or phone..."
+                >
+            </div>
+
+            <div class="col-lg-2">
+                <select class="form-select" id="filterStatus">
+                    <option value="">All Status</option>
+                    <option>New</option>
+                    <option>Contacted</option>
+                    <option>Qualified</option>
+                    <option>Negotiation</option>
+                    <option>Converted</option>
+                    <option>Lost</option>
+                </select>
+            </div>
+
+            <div class="col-lg-2">
+                <select class="form-select" id="filterProduct">
+                    <option value="">All Products</option>
+                    <option>Sofa</option>
+                    <option>Bed</option>
+                    <option>Dining Table</option>
+                    <option>Wardrobe</option>
+                    <option>Office Furniture</option>
+                </select>
+            </div>
+
+            <div class="col-lg-2">
+                <select class="form-select" id="filterSource">
+                    <option value="">All Sources</option>
+                    <option>Walk-in</option>
+                    <option>WhatsApp</option>
+                    <option>Facebook</option>
+                    <option>Instagram</option>
+                    <option>Website</option>
+                    <option>Referral</option>
+                    <option>Google</option>
+                </select>
+            </div>
+
+            <div class="col-lg-2">
+                <button class="btn btn-outline-glass w-100" onclick="resetFilters()">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                </button>
+            </div>
+
+        </div>
+
+        <!-- LEAD TABLE -->
+
+        <div class="table-responsive">
+
+            <table class="table">
+
+                <thead>
+                    <tr>
+                        <th>Customer Details</th>
+                        <th>Phone</th>
+                        <th>Selected Items</th>
+                        <th>Source</th>
+                        <th>Status</th>
+                        <th>Follow-up</th>
+                        <th>Assigned To</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="leadTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
+
+            <div class="muted" id="recordCount">Showing records</div>
+
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-glass btn-sm" onclick="previousPage()">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+
+                <button class="btn btn-outline-glass btn-sm" onclick="nextPage()">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     OTHER MODULES
+===================================== -->
+
+<section class="page-section" id="clients">
+    <div class="page-heading">
+        <div>
+            <h1 class="page-title">Clients</h1>
+            <div class="page-subtitle">Manage converted customers and client relationships.</div>
+        </div>
+    </div>
+    <div class="glass-card content-card">
+        <div class="section-title">Client Management</div>
+        <p class="muted mt-2">Your converted customers and client records will appear here.</p>
+    </div>
+</section>
+
+<section class="page-section" id="events">
+    <div class="page-heading">
+        <div>
+            <h1 class="page-title">Events</h1>
+            <div class="page-subtitle">Manage meetings and appointments.</div>
+        </div>
+    </div>
+    <div class="glass-card content-card">
+        <div class="section-title">Event Management</div>
+        <p class="muted mt-2">Manage your customer meetings and business events.</p>
+    </div>
+</section>
+
+<section class="page-section" id="todo">
+    <div class="page-heading">
+        <div>
+            <h1 class="page-title">To Do</h1>
+            <div class="page-subtitle">Manage your daily reminders.</div>
+        </div>
+    </div>
+    <div class="glass-card content-card">
+        <div class="section-title">Daily To Do List</div>
+        <p class="muted mt-2">Your daily activities will appear here.</p>
+    </div>
+</section>
+
+<section class="page-section" id="tasks">
+    <div class="page-heading">
+        <div>
+            <h1 class="page-title">Tasks</h1>
+            <div class="page-subtitle">Manage team tasks and assignments.</div>
+        </div>
+    </div>
+    <div class="glass-card content-card">
+        <div class="section-title">Task Management</div>
+        <p class="muted mt-2">Manage your team tasks here.</p>
+    </div>
+</section>
+
+<section class="page-section" id="notes">
+    <div class="page-heading">
+        <div>
+            <h1 class="page-title">Notes</h1>
+            <div class="page-subtitle">Maintain important business notes.</div>
+        </div>
+    </div>
+    <div class="glass-card content-card">
+        <div class="section-title">Business Notes</div>
+        <p class="muted mt-2">Your notes and reminders will appear here.</p>
+    </div>
+</section>
+
+<section class="page-section" id="reports">
+    <div class="page-heading">
+        <div>
+            <h1 class="page-title">Reports</h1>
+            <div class="page-subtitle">View sales and business performance.</div>
+        </div>
+    </div>
+    <div class="glass-card content-card">
+        <div class="section-title">Business Reports</div>
+        <p class="muted mt-2">Sales, leads and business reports will appear here.</p>
+    </div>
+</section>
+
+<section class="page-section" id="messages">
+    <div class="page-heading">
+        <div>
+            <h1 class="page-title">Messages</h1>
+            <div class="page-subtitle">Manage customer communication.</div>
+        </div>
+    </div>
+    <div class="glass-card content-card">
+        <div class="section-title">Customer Messages</div>
+        <p class="muted mt-2">Customer communication will appear here.</p>
+    </div>
+</section>
+
+<section class="page-section" id="settings">
+    <div class="page-heading">
+        <div>
+            <h1 class="page-title">Settings</h1>
+            <div class="page-subtitle">Configure your CRM system.</div>
+        </div>
+    </div>
+    <div class="glass-card content-card">
+        <div class="section-title">System Settings</div>
+        <p class="muted mt-2">CRM configuration options will appear here.</p>
+    </div>
+</section>
+
+<section class="page-section" id="agent">
+    <div class="page-heading">
+        <div><h1 class="page-title">AI Sales & Follow-up Agent</h1><div class="page-subtitle">Customer follow-ups, social messaging and calling controls.</div></div>
+        <span class="agent-status-pill" id="agentConnectionStatus">Backend not connected</span>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="glass-card content-card agent-stat"><div class="muted">Scheduled follow-ups</div><div class="agent-stat-number" id="agentScheduledCount">0</div></div></div>
+        <div class="col-md-4"><div class="glass-card content-card agent-stat"><div class="muted">Due today</div><div class="agent-stat-number" id="agentDueCount">0</div></div></div>
+        <div class="col-md-4"><div class="glass-card content-card agent-stat"><div class="muted">Messages sent by agent</div><div class="agent-stat-number" id="agentSentCount">0</div></div></div>
+    </div>
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <div class="glass-card content-card mb-3">
+                <div class="section-title mb-2"><i class="bi bi-cpu me-2" style="color:var(--gold)"></i>Agent Control Centre</div>
+                <p class="muted small">Connect your own secure server endpoint. The server must authenticate with each platform and execute the requested action. Never paste API secrets or access tokens into this HTML file.</p>
+                <label class="form-label" for="agentWebhookUrl">Secure automation webhook URL</label>
+                <input class="form-control mb-2" id="agentWebhookUrl" type="url" placeholder="https://your-api.up.railway.app/api/crm-agent">
+                <label class="form-label" for="agentApiKey">Private CRM API key (session only)</label>
+                <input class="form-control mb-2" id="agentApiKey" type="password" autocomplete="off" placeholder="Paste the CRM_API_KEY from Railway">
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-gold" type="button" onclick="saveAgentSettings()"><i class="bi bi-save me-1"></i> Save Connection</button>
+                    <button class="btn btn-outline-glass" type="button" onclick="testAgentConnection()"><i class="bi bi-plug me-1"></i> Test Connection</button>
+                    <button class="btn btn-outline-glass" type="button" onclick="refreshAgentDashboard()"><i class="bi bi-arrow-clockwise me-1"></i> Refresh</button>
+                </div>
+                <div class="agent-inline-note mt-3" id="agentConnectionNote">Not connected. Configure a backend URL to enable automated messages and AI voice-call requests.</div>
+            </div>
+            <div class="glass-card content-card">
+                <div class="section-title mb-3">Follow-up Queue</div>
+                <div id="agentQueueList"><div class="muted">No scheduled agent follow-ups yet. Open a customer profile to schedule one.</div></div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="glass-card content-card mb-3">
+                <div class="section-title mb-3">Connected channels</div>
+                <div class="agent-channel-row"><span><i class="bi bi-whatsapp"></i> WhatsApp Business</span><span class="agent-api-state">API setup required</span></div>
+                <div class="agent-channel-row"><span><i class="bi bi-facebook"></i> Facebook Messenger</span><span class="agent-api-state">API setup required</span></div>
+                <div class="agent-channel-row"><span><i class="bi bi-instagram"></i> Instagram</span><span class="agent-api-state">API setup required</span></div>
+                <div class="agent-channel-row"><span><i class="bi bi-linkedin"></i> LinkedIn</span><span class="agent-api-state">API setup required</span></div>
+                <div class="agent-channel-row"><span><i class="bi bi-twitter-x"></i> X</span><span class="agent-api-state">API setup required</span></div>
+                <div class="agent-channel-row"><span><i class="bi bi-telegram"></i> Telegram</span><span class="agent-api-state">API setup required</span></div>
+                <div class="agent-channel-row"><span><i class="bi bi-chat-left-text"></i> SMS / Email</span><span class="agent-api-state">API setup required</span></div>
+                <div class="agent-inline-note mt-3">Social platform access is subject to each provider's API permissions, messaging rules and customer opt-in requirements. Some platforms do not allow unsolicited direct messages or general-purpose automated DMs.</div>
+            </div>
+            <div class="glass-card content-card">
+                <div class="section-title mb-2">Calling</div>
+                <p class="muted small mb-2">Use the customer popup's Call Customer button for a device dialler call. AI Voice Call sends a request to your configured voice/telephony backend.</p>
+                <div class="agent-inline-note">For AI voice calls, your backend needs a telephony provider, an approved voice agent, caller ID configuration and consent/compliance checks.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section" id="sale">
+    <div class="page-heading">
+        <div>
+            <h1 class="page-title">Sales Management</h1>
+            <div class="page-subtitle">Manage customer orders and sales.</div>
+        </div>
+    </div>
+    <div class="glass-card content-card">
+        <div class="section-title">Sales</div>
+        <p class="muted mt-2">Your sales records will appear here.</p>
+    </div>
+</section>
+
+<section class="page-section" id="prospects">
+    <div class="page-heading">
+        <div>
+            <h1 class="page-title">Prospects</h1>
+            <div class="page-subtitle">Manage future business opportunities.</div>
+        </div>
+    </div>
+    <div class="glass-card content-card">
+        <div class="section-title">Prospect Management</div>
+        <p class="muted mt-2">Potential business opportunities will appear here.</p>
+    </div>
+</section>
+
+<section class="page-section" id="accounts">
+    <div class="page-heading">
+        <div>
+            <h1 class="page-title">Accounts</h1>
+            <div class="page-subtitle">Manage business accounts.</div>
+        </div>
+    </div>
+    <div class="glass-card content-card">
+        <div class="section-title">Account Management</div>
+        <p class="muted mt-2">Account information will appear here.</p>
+    </div>
+</section>
+
+<footer class="footer">
+    © 2026 FURN ART INDIA | Furniture That Tells a Story
+</footer>
+
+</main>
+
+<!-- =====================================
+     CUSTOMER DETAILS MODAL
+===================================== -->
+
+<div class="modal fade" id="customerModal" tabindex="-1">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <h5 class="modal-title fw-bold">Customer Details</h5>
+                    <div class="muted mt-1">Complete customer profile and activity history.</div>
+                </div>
+
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+                    <div class="customer-profile-header">
+
+                        <div class="customer-large-avatar" id="popupAvatar">FA</div>
+
+                        <div>
+                            <h4 class="fw-bold mb-1" id="popupCustomerName">Customer</h4>
+                            <div class="muted" id="popupCustomerId">Customer ID</div>
+                        </div>
+
+                    </div>
+
+                    <div id="popupStatus"></div>
+
+                </div>
+
+                <h6 class="fw-bold mb-3">
+                    <i class="bi bi-person-vcard me-2" style="color:var(--gold)"></i>
+                    Basic Customer Information
+                </h6>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-4">
+                        <div class="detail-section">
+                            <div class="detail-label">Phone Number</div>
+                            <div class="detail-value" id="popupPhone"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="detail-section">
+                            <div class="detail-label">Email Address</div>
+                            <div class="detail-value" id="popupEmail"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="detail-section">
+                            <div class="detail-label">Customer Type</div>
+                            <div class="detail-value" id="popupCustomerType"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="detail-section">
+                            <div class="detail-label">Lead Source</div>
+                            <div class="detail-value" id="popupSource"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="detail-section">
+                            <div class="detail-label">Enquiry Date</div>
+                            <div class="detail-value" id="popupDate"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="detail-section">
+                            <div class="detail-label">Assigned Staff</div>
+                            <div class="detail-value" id="popupStaff"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="detail-section">
+                            <div class="detail-label">Customer Address</div>
+                            <div class="detail-value" id="popupAddress"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="detail-section">
+                            <div class="detail-label">Next Follow-up</div>
+                            <div class="detail-value" id="popupFollowup"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <h6 class="fw-bold mb-3">
+                    <i class="bi bi-box-seam me-2" style="color:var(--gold)"></i>
+                    Selected Products & Enquiry
+                </h6>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-4">
+                        <div class="detail-section">
+                            <div class="detail-label">Selected Items</div>
+                            <div class="detail-value" id="popupProduct"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="detail-section">
+                            <div class="detail-label">Estimated Budget</div>
+                            <div class="detail-value" id="popupBudget"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="detail-section">
+                            <div class="detail-label">Expected Purchase</div>
+                            <div class="detail-value" id="popupExpectedPurchase"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <h6 class="fw-bold mb-3">
+                    <i class="bi bi-telephone me-2" style="color:var(--gold)"></i>
+                    Customer Call Remarks
+                </h6>
+
+                <div class="remark-box">
+                    <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                        <div class="remark-title">FIRST TIME CALL REMARKS</div>
+                        <span class="remark-saved-time" id="popupRemark1SavedAt"></span>
+                    </div>
+                    <div class="remark-text" id="popupRemark1"></div>
+                </div>
+
+                <div class="remark-box">
+                    <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                        <div class="remark-title">SECOND TIME CALL REMARKS</div>
+                        <span class="remark-saved-time" id="popupRemark2SavedAt"></span>
+                    </div>
+                    <div class="remark-text" id="popupRemark2"></div>
+                </div>
+
+                <div class="remark-box">
+                    <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                        <div class="remark-title">THIRD TIME CALL REMARKS</div>
+                        <span class="remark-saved-time" id="popupRemark3SavedAt"></span>
+                    </div>
+                    <div class="remark-text" id="popupRemark3"></div>
+                </div>
+
+                <div class="remark-box">
+                    <div class="remark-title">FINAL REMARKS</div>
+                    <div class="remark-text" id="popupFinalRemark"></div>
+                </div>
+
+                <div class="agent-customer-panel mt-4 mb-4">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                        <div>
+                            <h6 class="fw-bold mb-1"><i class="bi bi-robot me-2" style="color:var(--gold)"></i>AI Agent Follow-up</h6>
+                            <div class="muted small">Schedule a permitted individual message or start a call for this customer.</div>
+                        </div>
+                        <span class="agent-status-pill" id="customerAgentStatus">Not scheduled</span>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label" for="agentCustomerChannel">Message channel</label>
+                            <select class="form-select" id="agentCustomerChannel">
+                                <option value="whatsapp">WhatsApp</option><option value="facebook">Facebook Messenger</option><option value="instagram">Instagram</option><option value="linkedin">LinkedIn</option><option value="x">X</option><option value="telegram">Telegram</option><option value="sms">SMS</option><option value="email">Email</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label" for="agentCustomerDate">Send date</label>
+                            <input class="form-control" type="date" id="agentCustomerDate">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label" for="agentCustomerTime">Send time (IST)</label>
+                            <input class="form-control" type="time" id="agentCustomerTime" value="10:00">
+                        </div>
+                        <div class="col-md-3 d-flex align-items-end">
+                            <label class="agent-consent-label"><input type="checkbox" id="agentCustomerConsent"> Customer has agreed to receive follow-up messages</label>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="agentCustomerMessage">Personalised message</label>
+                            <textarea class="form-control" id="agentCustomerMessage" rows="3" placeholder="Write the follow-up message for this customer..."></textarea>
+                        </div>
+                        <div class="col-12 d-flex flex-wrap gap-2">
+                            <button class="btn btn-gold" type="button" onclick="saveCustomerAgentFollowup()"><i class="bi bi-calendar-check me-1"></i> Save Auto Follow-up</button>
+                            <button class="btn btn-outline-glass" type="button" onclick="openCustomerMessageChannel()"><i class="bi bi-chat-dots me-1"></i> Open Message</button>
+                            <button class="btn btn-outline-glass" type="button" onclick="callCustomerDirect()"><i class="bi bi-telephone me-1"></i> Call Customer</button>
+                            <button class="btn btn-outline-glass" type="button" onclick="startCustomerAICall()"><i class="bi bi-robot me-1"></i> AI Voice Call</button>
+                        </div>
+                        <div class="col-12"><div class="agent-inline-note" id="customerAgentNote">Automatic sending requires a configured secure backend endpoint and the customer's consent. A browser-only file cannot send messages in the background while closed.</div></div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mt-4 mb-3">
+                    <i class="bi bi-clock-history me-2" style="color:var(--gold)"></i>
+                    Follow-up History
+                </h6>
+
+                <div class="timeline" id="popupTimeline"></div>
+
+                <h6 class="fw-bold mt-3 mb-3">
+                    <i class="bi bi-journal-text me-2" style="color:var(--gold)"></i>
+                    Additional Customer Requirements
+                </h6>
+
+                <div class="detail-section">
+                    <div class="detail-value" id="popupNotes"></div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-outline-glass" data-bs-dismiss="modal">
+                    Close
+                </button>
+
+                <button class="btn btn-gold" onclick="editCurrentLead()">
+                    <i class="bi bi-pencil me-1"></i> Edit Customer
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================
+     ADD / EDIT LEAD MODAL
+===================================== -->
+
+<div class="modal fade" id="leadFormModal" tabindex="-1">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <h5 class="modal-title fw-bold" id="leadFormTitle">Add New Lead</h5>
+                    <div class="muted mt-1">Enter complete customer information.</div>
+                </div>
+
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form id="leadForm">
+
+                    <input type="hidden" id="editLeadId">
+
+                    <h6 class="fw-bold mb-3">Customer Information</h6>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-4">
+                            <label class="form-label">Customer Name *</label>
+                            <input class="form-control" id="formName" required placeholder="Customer name">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Phone Number *</label>
+                            <input class="form-control" id="formPhone" required placeholder="Phone number">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="formEmail" placeholder="Email">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Customer Type</label>
+                            <select class="form-select" id="formCustomerType">
+                                <option>Individual</option>
+                                <option>Business</option>
+                                <option>Interior Designer</option>
+                                <option>Builder / Developer</option>
+                                <option>Hotel / Hospitality</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Lead Source</label>
+                            <select class="form-select" id="formSource">
+                                <option>Walk-in</option>
+                                <option>WhatsApp</option>
+                                <option>Facebook</option>
+                                <option>Instagram</option>
+                                <option>Website</option>
+                                <option>Referral</option>
+                                <option>Google</option>
+                                <option>Advertisement</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Assigned Staff</label>
+                            <input class="form-control" id="formStaff" placeholder="Staff name">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Customer Address</label>
+                            <textarea class="form-control" id="formAddress" rows="2" placeholder="Full address"></textarea>
+                        </div>
+
+                    </div>
+
+                    <hr class="border-secondary my-4">
+
+                    <h6 class="fw-bold mb-3">Product & Enquiry Information</h6>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-4">
+                            <label class="form-label">Selected Items *</label>
+                            <input class="form-control" id="formProduct" required placeholder="Sofa, Bed, Dining Table">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Estimated Budget</label>
+                            <input class="form-control" id="formBudget" placeholder="₹ 30,000">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Expected Purchase Date</label>
+                            <input type="date" class="form-control" id="formExpectedPurchase">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Lead Status</label>
+                            <select class="form-select" id="formStatus">
+                                <option>New</option>
+                                <option>Contacted</option>
+                                <option>Qualified</option>
+                                <option>Negotiation</option>
+                                <option>Converted</option>
+                                <option>Lost</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Next Follow-up Date</label>
+                            <input type="date" class="form-control" id="formFollowup">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Enquiry Date</label>
+                            <input type="date" class="form-control" id="formDate">
+                        </div>
+
+                    </div>
+
+                    <hr class="border-secondary my-4">
+
+                    <h6 class="fw-bold mb-3">Call Remarks & Communication</h6>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <div class="call-remark-editor" id="remarkEditor1">
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                    <label class="form-label mb-0" for="formRemark1">First Time Call Remarks</label>
+                                    <span class="remark-saved-time" id="formRemark1SavedAt">Not saved</span>
+                                </div>
+                                <textarea class="form-control" id="formRemark1" rows="3" placeholder="First call discussion..."></textarea>
+                                <div class="d-flex justify-content-end mt-2">
+                                    <button type="button" class="btn btn-gold btn-sm" id="saveRemark1" onclick="saveCallRemark(1)">
+                                        <i class="bi bi-lock me-1"></i> Save & Lock
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="call-remark-editor" id="remarkEditor2">
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                    <label class="form-label mb-0" for="formRemark2">Second Time Call Remarks</label>
+                                    <span class="remark-saved-time" id="formRemark2SavedAt">Not saved</span>
+                                </div>
+                                <textarea class="form-control" id="formRemark2" rows="3" placeholder="Second call discussion..."></textarea>
+                                <div class="d-flex justify-content-end mt-2">
+                                    <button type="button" class="btn btn-gold btn-sm" id="saveRemark2" onclick="saveCallRemark(2)">
+                                        <i class="bi bi-lock me-1"></i> Save & Lock
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="call-remark-editor" id="remarkEditor3">
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                    <label class="form-label mb-0" for="formRemark3">Third Time Call Remarks</label>
+                                    <span class="remark-saved-time" id="formRemark3SavedAt">Not saved</span>
+                                </div>
+                                <textarea class="form-control" id="formRemark3" rows="3" placeholder="Third call discussion..."></textarea>
+                                <div class="d-flex justify-content-end mt-2">
+                                    <button type="button" class="btn btn-gold btn-sm" id="saveRemark3" onclick="saveCallRemark(3)">
+                                        <i class="bi bi-lock me-1"></i> Save & Lock
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Final Remarks</label>
+                            <textarea class="form-control" id="formFinalRemark" rows="3" placeholder="Final customer remarks..."></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Additional Requirements / Notes</label>
+                            <textarea class="form-control" id="formNotes" rows="3" placeholder="Additional customer information..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+
+                        <button type="button" class="btn btn-outline-glass" data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="btn btn-gold">
+                            <i class="bi bi-check-lg me-1"></i> Save Customer
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+/* =====================================
+   SAMPLE LEAD DATABASE
+===================================== */
+
+let leads = [
+
+{
+    id:"FAI-1001",
+    name:"Rahul Sharma",
+    phone:"9876543210",
+    email:"rahul@gmail.com",
+    customerType:"Individual",
+    product:"3 Seater Premium Sofa",
+    source:"Facebook",
+    status:"New",
+    date:"2026-12-20",
+    followup:"2026-12-25",
+    staff:"Sales Team",
+    address:"Electronic City, Bengaluru",
+    budget:"₹35,000",
+    expectedPurchase:"2027-01-05",
+    remark1:"Customer enquired about premium 3 seater sofa. Shared initial product details and pricing.",
+    remark2:"Customer requested fabric colour options.",
+    remark3:"",
+    finalRemark:"Waiting for showroom visit confirmation.",
+    notes:"Looking for a premium fabric sofa. Budget approximately ₹35,000.",
+    history:[
+        {title:"Lead Created",date:"2026-12-20",description:"Customer enquiry received through Facebook."},
+        {title:"First Call",date:"2026-12-20",description:"Initial discussion about sofa."},
+        {title:"Follow-up Scheduled",date:"2026-12-25",description:"Next call scheduled."}
+    ]
+},
+
+{
+    id:"FAI-1002",
+    name:"Priya Reddy",
+    phone:"9988776655",
+    email:"priya@gmail.com",
+    customerType:"Individual",
+    product:"King Size Storage Bed",
+    source:"Instagram",
+    status:"Contacted",
+    date:"2026-12-19",
+    followup:"2026-12-26",
+    staff:"Sales Team",
+    address:"Hosa Road, Bengaluru",
+    budget:"₹45,000",
+    expectedPurchase:"2027-01-10",
+    remark1:"Customer enquired about king size bed.",
+    remark2:"Discussed available designs and price range.",
+    remark3:"",
+    finalRemark:"Customer will visit the showroom.",
+    notes:"Interested in a storage bed with premium finish.",
+    history:[
+        {title:"Lead Created",date:"2026-12-19",description:"Instagram enquiry received."},
+        {title:"First Call",date:"2026-12-19",description:"Bed design and price discussed."},
+        {title:"Second Call",date:"2026-12-22",description:"Showroom visit discussed."}
+    ]
+},
+
+{
+    id:"FAI-1003",
+    name:"Amit Kumar",
+    phone:"9123456780",
+    email:"amit@gmail.com",
+    customerType:"Individual",
+    product:"6 Seater Dining Table",
+    source:"Walk-in",
+    status:"Qualified",
+    date:"2026-12-18",
+    followup:"2026-12-24",
+    staff:"Rahul",
+    address:"Chikkathogur, Bengaluru",
+    budget:"₹50,000",
+    expectedPurchase:"2026-12-30",
+    remark1:"Visited showroom and checked dining tables.",
+    remark2:"Shared quotation.",
+    remark3:"Customer requested revised quotation.",
+    finalRemark:"High purchase possibility.",
+    notes:"6 seater dining table required.",
+    history:[
+        {title:"Showroom Visit",date:"2026-12-18",description:"Customer visited the showroom."},
+        {title:"Quotation Sent",date:"2026-12-19",description:"Dining table quotation shared."},
+        {title:"Third Call",date:"2026-12-23",description:"Revised quotation requested."}
+    ]
+},
+
+{
+    id:"FAI-1004",
+    name:"Sneha Patel",
+    phone:"9000011111",
+    email:"sneha@gmail.com",
+    customerType:"Business",
+    product:"Office Furniture",
+    source:"WhatsApp",
+    status:"New",
+    date:"2026-12-22",
+    followup:"2026-12-27",
+    staff:"Sales Team",
+    address:"Bommanahalli, Bengaluru",
+    budget:"₹2,00,000",
+    expectedPurchase:"2027-01-15",
+    remark1:"Enquired about office furniture for a new office.",
+    remark2:"",
+    remark3:"",
+    finalRemark:"",
+    notes:"Commercial furniture requirement.",
+    history:[
+        {title:"Lead Created",date:"2026-12-22",description:"WhatsApp enquiry received."}
+    ]
+},
+
+{
+    id:"FAI-1005",
+    name:"Vikram Singh",
+    phone:"9111122222",
+    email:"vikram@gmail.com",
+    customerType:"Individual",
+    product:"Premium Sofa",
+    source:"Referral",
+    status:"Lost",
+    date:"2026-12-15",
+    followup:"",
+    staff:"Rahul",
+    address:"Bengaluru",
+    budget:"₹30,000",
+    expectedPurchase:"",
+    remark1:"Enquired about premium sofa.",
+    remark2:"Customer comparing prices.",
+    remark3:"Customer purchased elsewhere.",
+    finalRemark:"Lead lost due to pricing.",
+    notes:"Lost reason: Price.",
+    history:[
+        {title:"Lead Created",date:"2026-12-15",description:"Referral enquiry received."},
+        {title:"Follow-up",date:"2026-12-17",description:"Customer comparing prices."},
+        {title:"Lead Lost",date:"2026-12-22",description:"Customer purchased elsewhere."}
+    ]
+}
+
+];
+
+/* =====================================
+   GLOBAL VARIABLES
+===================================== */
+
+let currentLeadId = null;
+let currentPage = 1;
+const pageSize = 10;
+
+const customerModal = new bootstrap.Modal(
+    document.getElementById("customerModal")
+);
+
+const leadFormModal = new bootstrap.Modal(
+    document.getElementById("leadFormModal")
+);
+
+/* =====================================
+   LOCAL STORAGE + CALL REMARK HELPERS
+===================================== */
+
+const CRM_STORAGE_KEY = "furnArtIndiaCRM_leads_v2";
+
+function saveLeadsToStorage() {
+    try {
+        localStorage.setItem(CRM_STORAGE_KEY, JSON.stringify(leads));
+    } catch (error) {
+        console.error("Unable to save CRM data in this browser:", error);
+        alert("CRM data could not be saved in this browser. Please check browser storage settings.");
+    }
+}
+
+function loadLeadsFromStorage() {
+    try {
+        const saved = localStorage.getItem(CRM_STORAGE_KEY);
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) leads = parsed;
+        } else {
+            saveLeadsToStorage();
+        }
+    } catch (error) {
+        console.error("Unable to load saved CRM data:", error);
+    }
+}
+
+function getIndianDateTime(dateValue) {
+    if (!dateValue) return "";
+    return new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+    }).format(new Date(dateValue)) + " IST";
+}
+
+function renderRemarkLockState(number, lead) {
+    const field = document.getElementById("formRemark" + number);
+    const timeLabel = document.getElementById("formRemark" + number + "SavedAt");
+    const button = document.getElementById("saveRemark" + number);
+    const editor = document.getElementById("remarkEditor" + number);
+    const savedAt = lead && lead["remark" + number + "At"];
+
+    if (!field || !timeLabel || !button || !editor) return;
+
+    if (savedAt) {
+        field.readOnly = true;
+        button.disabled = true;
+        button.innerHTML = '<i class="bi bi-lock-fill me-1"></i> Saved & Locked';
+        timeLabel.textContent = "Saved: " + getIndianDateTime(savedAt);
+        editor.classList.add("is-locked");
+    } else {
+        field.readOnly = false;
+        button.disabled = false;
+        button.innerHTML = '<i class="bi bi-lock me-1"></i> Save & Lock';
+        timeLabel.textContent = "Not saved";
+        editor.classList.remove("is-locked");
+    }
+}
+
+function renderAllRemarkLockStates(lead) {
+    [1, 2, 3].forEach(number => renderRemarkLockState(number, lead));
+}
+
+function saveCallRemark(number) {
+    if (![1, 2, 3].includes(number)) return;
+
+    const leadId = document.getElementById("editLeadId").value;
+    if (!leadId) {
+        alert("Please save the customer first. Then open Edit Customer Details to save and lock call remarks.");
+        return;
+    }
+
+    const lead = leads.find(item => item.id === leadId);
+    if (!lead) {
+        alert("Customer record was not found. Please reopen the customer and try again.");
+        return;
+    }
+
+    const timestampKey = "remark" + number + "At";
+    if (lead[timestampKey]) {
+        renderRemarkLockState(number, lead);
+        return;
+    }
+
+    const field = document.getElementById("formRemark" + number);
+    const remarkText = field.value.trim();
+    if (!remarkText) {
+        alert("Please enter the call remarks before saving.");
+        field.focus();
+        return;
+    }
+
+    const now = new Date();
+    lead["remark" + number] = remarkText;
+    lead[timestampKey] = now.toISOString();
+    lead.history = lead.history || [];
+    lead.history.push({
+        title: ["", "First Call Remark Saved", "Second Call Remark Saved", "Third Call Remark Saved"][number],
+        date: new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Kolkata"}).format(now),
+        description: remarkText + " (Saved " + getIndianDateTime(now.toISOString()) + ")"
+    });
+
+    saveLeadsToStorage();
+    renderRemarkLockState(number, lead);
+    renderLeads();
+    updateDashboardStats();
+
+    // Refresh an already-open customer details popup with the saved timestamp.
+    if (document.getElementById("popupRemark" + number)) {
+        document.getElementById("popupRemark" + number).textContent = remarkText;
+        document.getElementById("popupRemark" + number + "SavedAt").textContent = "Saved: " + getIndianDateTime(lead[timestampKey]);
+    }
+}
+
+loadLeadsFromStorage();
+
+/* =====================================
+   SAFE HTML OUTPUT
+===================================== */
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
+        const entities = {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+        };
+
+        return entities[char];
+
+    });
+
+}
+
+/* =====================================
+   STATUS CLASS
+===================================== */
+
+function getStatusClass(status) {
+
+    const classes = {
+        "New":"status-new",
+        "Contacted":"status-contacted",
+        "Qualified":"status-qualified",
+        "Negotiation":"status-negotiation",
+        "Converted":"status-converted",
+        "Lost":"status-lost"
+    };
+
+    return classes[status] || "status-new";
+
+}
+
+/* =====================================
+   MOBILE NAVIGATION
+===================================== */
+
+function toggleMobileNav() {
+
+    document.getElementById("mobileNavigation")
+        .classList.toggle("open");
+
+}
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page-section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    const target = document.getElementById(pageId);
+
+    if (target) {
+        target.classList.add("active");
+    }
+
+    document.querySelectorAll(".nav-link-custom").forEach(link => {
+        link.classList.toggle(
+            "active",
+            link.dataset.page === pageId
+        );
+    });
+
+    document.getElementById("mobileNavigation")
+        .classList.remove("open");
+
+    if (pageId === "leads") {
+        renderLeads();
+    }
+    if (pageId === "agent") {
+        updateAgentConnectionUI();
+        refreshAgentDashboard();
+    }
+
+}
+
+document.querySelectorAll(".nav-link-custom").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        showPage(this.dataset.page);
+
+    });
+
+});
+
+/* =====================================
+   FILTERED LEADS
+===================================== */
+
+function getFilteredLeads() {
+
+    const search = document.getElementById("searchLead")
+        .value.trim().toLowerCase();
+
+    const status = document.getElementById("filterStatus").value;
+
+    const product = document.getElementById("filterProduct").value;
+
+    const source = document.getElementById("filterSource").value;
+
+    return leads.filter(lead => {
+
+        const searchMatch =
+            lead.name.toLowerCase().includes(search) ||
+            lead.id.toLowerCase().includes(search) ||
+            lead.phone.includes(search);
+
+        const statusMatch =
+            !status || lead.status === status;
+
+        const productMatch =
+            !product ||
+            lead.product.toLowerCase().includes(product.toLowerCase());
+
+        const sourceMatch =
+            !source || lead.source === source;
+
+        return searchMatch &&
+            statusMatch &&
+            productMatch &&
+            sourceMatch;
+
+    });
+
+}
+
+/* =====================================
+   RENDER LEADS
+===================================== */
+
+function renderLeads() {
+
+    const filtered = getFilteredLeads();
+
+    const start = (currentPage - 1) * pageSize;
+
+    const paginated = filtered.slice(start, start + pageSize);
+
+    const tbody = document.getElementById("leadTableBody");
+
+    if (paginated.length === 0) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-center py-5">
+                    <i class="bi bi-search fs-3 d-block mb-2" style="color:var(--gold)"></i>
+                    No customer records found.
+                </td>
+            </tr>
+        `;
+
+    } else {
+
+        tbody.innerHTML = paginated.map(lead => `
+
+            <tr class="lead-row" data-id="${escapeHTML(lead.id)}">
+
+                <td>
+                    <div class="customer-name">
+                        ${escapeHTML(lead.name)}
+                    </div>
+
+                    <div class="customer-id">
+                        ${escapeHTML(lead.id)}
+                    </div>
+                </td>
+
+                <td>${escapeHTML(lead.phone)}</td>
+
+                <td>${escapeHTML(lead.product)}</td>
+
+                <td>${escapeHTML(lead.source)}</td>
+
+                <td>
+                    <span class="status ${getStatusClass(lead.status)}">
+                        ${escapeHTML(lead.status)}
+                    </span>
+                </td>
+
+                <td>${escapeHTML(lead.followup || "Not Scheduled")}</td>
+
+                <td>${escapeHTML(lead.staff || "Not Assigned")}</td>
+
+                <td>
+                    <div class="action-group">
+
+                        <button
+                            class="action-btn view-lead"
+                            data-id="${escapeHTML(lead.id)}"
+                            title="View Customer Details"
+                        >
+                            <i class="bi bi-eye-fill"></i>
+                        </button>
+
+                        <button
+                            class="action-btn edit-lead"
+                            data-id="${escapeHTML(lead.id)}"
+                            title="Edit Customer"
+                        >
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+
+                    </div>
+                </td>
+
+            </tr>
+
+        `).join("");
+
+    }
+
+    document.getElementById("recordCount").textContent =
+        `Showing ${filtered.length === 0 ? 0 : start + 1}–${Math.min(start + pageSize,filtered.length)} of ${filtered.length} records`;
+
+    updateLeadSummary();
+
+}
+
+/* =====================================
+   TABLE CLICK HANDLING
+===================================== */
+
+document.getElementById("leadTableBody").addEventListener(
+    "click",
+    function(event) {
+
+        const viewButton = event.target.closest(".view-lead");
+
+        const editButton = event.target.closest(".edit-lead");
+
+        const row = event.target.closest(".lead-row");
+
+        if (viewButton) {
+
+            event.stopPropagation();
+
+            openCustomerDetails(viewButton.dataset.id);
+
+            return;
+
+        }
+
+        if (editButton) {
+
+            event.stopPropagation();
+
+            openEditLead(editButton.dataset.id);
+
+            return;
+
+        }
+
+        if (row) {
+
+            openCustomerDetails(row.dataset.id);
+
+        }
+
+    }
+);
+
+/* =====================================
+   CUSTOMER DETAILS
+===================================== */
+
+function openCustomerDetails(id) {
+
+    const lead = leads.find(item => item.id === id);
+
+    if (!lead) return;
+
+    currentLeadId = id;
+
+    document.getElementById("popupAvatar").textContent =
+        lead.name.split(" ").map(word => word[0]).slice(0,2).join("").toUpperCase();
+
+    document.getElementById("popupCustomerName").textContent = lead.name;
+
+    document.getElementById("popupCustomerId").textContent =
+        "Customer ID: " + lead.id;
+
+    document.getElementById("popupPhone").textContent =
+        lead.phone || "Not provided";
+
+    document.getElementById("popupEmail").textContent =
+        lead.email || "Not provided";
+
+    document.getElementById("popupCustomerType").textContent =
+        lead.customerType || "Individual";
+
+    document.getElementById("popupSource").textContent =
+        lead.source || "Not provided";
+
+    document.getElementById("popupDate").textContent =
+        lead.date || "Not provided";
+
+    document.getElementById("popupStaff").textContent =
+        lead.staff || "Not assigned";
+
+    document.getElementById("popupAddress").textContent =
+        lead.address || "Not provided";
+
+    document.getElementById("popupFollowup").textContent =
+        lead.followup || "Not scheduled";
+
+    document.getElementById("popupProduct").textContent =
+        lead.product || "Not provided";
+
+    document.getElementById("popupBudget").textContent =
+        lead.budget || "Not provided";
+
+    document.getElementById("popupExpectedPurchase").textContent =
+        lead.expectedPurchase || "Not specified";
+
+    document.getElementById("popupRemark1").textContent =
+        lead.remark1 || "No first call remarks added.";
+
+    document.getElementById("popupRemark1SavedAt").textContent =
+        lead.remark1At ? "Saved: " + getIndianDateTime(lead.remark1At) : "";
+
+    document.getElementById("popupRemark2").textContent =
+        lead.remark2 || "No second call remarks added.";
+
+    document.getElementById("popupRemark2SavedAt").textContent =
+        lead.remark2At ? "Saved: " + getIndianDateTime(lead.remark2At) : "";
+
+    document.getElementById("popupRemark3").textContent =
+        lead.remark3 || "No third call remarks added.";
+
+    document.getElementById("popupRemark3SavedAt").textContent =
+        lead.remark3At ? "Saved: " + getIndianDateTime(lead.remark3At) : "";
+
+    document.getElementById("popupFinalRemark").textContent =
+        lead.finalRemark || "No final remarks added.";
+
+    document.getElementById("popupNotes").textContent =
+        lead.notes || "No additional notes.";
+
+    document.getElementById("popupStatus").innerHTML = `
+        <span class="status ${getStatusClass(lead.status)}">
+            ${escapeHTML(lead.status)}
+        </span>
+    `;
+
+    renderTimeline(lead);
+
+    customerModal.show();
+
+}
+
+/* =====================================
+   CUSTOMER TIMELINE
+===================================== */
+
+function renderTimeline(lead) {
+
+    const timeline = document.getElementById("popupTimeline");
+
+    if (!lead.history || lead.history.length === 0) {
+
+        timeline.innerHTML = `
+            <div class="muted">No activity history available.</div>
+        `;
+
+        return;
+
+    }
+
+    timeline.innerHTML = lead.history.map(item => `
+
+        <div class="timeline-item">
+
+            <div class="timeline-title">
+                ${escapeHTML(item.title)}
+            </div>
+
+            <div class="timeline-date">
+                ${escapeHTML(item.date)}
+            </div>
+
+            <div class="timeline-description">
+                ${escapeHTML(item.description)}
+            </div>
+
+        </div>
+
+    `).join("");
+
+}
+
+/* =====================================
+   ADD LEAD
+===================================== */
+
+function openAddLeadModal() {
+
+    document.getElementById("leadForm").reset();
+
+    document.getElementById("editLeadId").value = "";
+
+    renderAllRemarkLockStates(null);
+
+    document.getElementById("leadFormTitle").textContent =
+        "Add New Lead";
+
+    document.getElementById("formDate").value =
+        new Date().toISOString().slice(0,10);
+
+    leadFormModal.show();
+
+}
+
+/* =====================================
+   EDIT LEAD
+===================================== */
+
+function openEditLead(id) {
+
+    const lead = leads.find(item => item.id === id);
+
+    if (!lead) return;
+
+    currentLeadId = id;
+
+    document.getElementById("editLeadId").value = lead.id;
+
+    document.getElementById("leadFormTitle").textContent =
+        "Edit Customer Details";
+
+    document.getElementById("formName").value = lead.name || "";
+
+    document.getElementById("formPhone").value = lead.phone || "";
+
+    document.getElementById("formEmail").value = lead.email || "";
+
+    document.getElementById("formCustomerType").value =
+        lead.customerType || "Individual";
+
+    document.getElementById("formSource").value =
+        lead.source || "Walk-in";
+
+    document.getElementById("formStaff").value = lead.staff || "";
+
+    document.getElementById("formAddress").value =
+        lead.address || "";
+
+    document.getElementById("formProduct").value =
+        lead.product || "";
+
+    document.getElementById("formBudget").value =
+        lead.budget || "";
+
+    document.getElementById("formExpectedPurchase").value =
+        lead.expectedPurchase || "";
+
+    document.getElementById("formStatus").value =
+        lead.status || "New";
+
+    document.getElementById("formFollowup").value =
+        lead.followup || "";
+
+    document.getElementById("formDate").value =
+        lead.date || "";
+
+    document.getElementById("formRemark1").value =
+        lead.remark1 || "";
+
+    document.getElementById("formRemark2").value =
+        lead.remark2 || "";
+
+    document.getElementById("formRemark3").value =
+        lead.remark3 || "";
+
+    renderAllRemarkLockStates(lead);
+
+    document.getElementById("formFinalRemark").value =
+        lead.finalRemark || "";
+
+    document.getElementById("formNotes").value =
+        lead.notes || "";
+
+    leadFormModal.show();
+
+}
+
+/* =====================================
+   EDIT FROM POPUP
+===================================== */
+
+function editCurrentLead() {
+
+    const id = currentLeadId;
+
+    customerModal.hide();
+
+    setTimeout(() => {
+
+        openEditLead(id);
+
+    },300);
+
+}
+
+/* =====================================
+   SAVE CUSTOMER
+===================================== */
+
+document.getElementById("leadForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const existingId =
+            document.getElementById("editLeadId").value;
+
+        const customerData = {
+
+            name:document.getElementById("formName").value.trim(),
+
+            phone:document.getElementById("formPhone").value.trim(),
+
+            email:document.getElementById("formEmail").value.trim(),
+
+            customerType:document.getElementById("formCustomerType").value,
+
+            source:document.getElementById("formSource").value,
+
+            staff:document.getElementById("formStaff").value.trim(),
+
+            address:document.getElementById("formAddress").value.trim(),
+
+            product:document.getElementById("formProduct").value.trim(),
+
+            budget:document.getElementById("formBudget").value.trim(),
+
+            expectedPurchase:document.getElementById("formExpectedPurchase").value,
+
+            status:document.getElementById("formStatus").value,
+
+            followup:document.getElementById("formFollowup").value,
+
+            date:document.getElementById("formDate").value,
+
+            remark1:document.getElementById("formRemark1").value.trim(),
+
+            remark2:document.getElementById("formRemark2").value.trim(),
+
+            remark3:document.getElementById("formRemark3").value.trim(),
+
+            finalRemark:document.getElementById("formFinalRemark").value.trim(),
+
+            notes:document.getElementById("formNotes").value.trim()
+
+        };
+
+        if (existingId) {
+
+            const existingLeadForLocks = leads.find(item => item.id === existingId);
+            if (existingLeadForLocks) {
+                [1, 2, 3].forEach(number => {
+                    if (existingLeadForLocks["remark" + number + "At"]) {
+                        customerData["remark" + number] = existingLeadForLocks["remark" + number];
+                    }
+                });
+            }
+
+            const index = leads.findIndex(item => item.id === existingId);
+
+            if (index !== -1) {
+
+                const oldLead = leads[index];
+
+                const history = [...(oldLead.history || [])];
+
+                history.push({
+
+                    title:"Customer Details Updated",
+
+                    date:new Date().toISOString().slice(0,10),
+
+                    description:"Customer information updated."
+
+                });
+
+                leads[index] = {
+
+                    ...oldLead,
+
+                    ...customerData,
+
+                    history:history
+
+                };
+
+            }
+
+        } else {
+
+            const nextNumber = leads.reduce((max,lead) => {
+
+                const number = parseInt(
+                    lead.id.replace("FAI-",""),
+                    10
+                );
+
+                return Math.max(max,number || 1000);
+
+            },1000) + 1;
+
+            const newId = "FAI-" + nextNumber;
+
+            leads.unshift({
+
+                id:newId,
+
+                ...customerData,
+
+                history:[
+
+                    {
+
+                        title:"Lead Created",
+
+                        date:new Date().toISOString().slice(0,10),
+
+                        description:"New customer lead added to CRM."
+
+                    }
+
+                ]
+
+            });
+
+            currentPage = 1;
+
+        }
+
+        saveLeadsToStorage();
+
+        renderLeads();
+
+        updateDashboardStats();
+
+        leadFormModal.hide();
+
+        this.reset();
+
+    }
+);
+
+/* =====================================
+   SEARCH EVENTS
+===================================== */
+
+let leadSearchFrame = 0;
+document.getElementById("searchLead").addEventListener(
+    "input",
+    function() {
+        currentPage = 1;
+        if (leadSearchFrame) cancelAnimationFrame(leadSearchFrame);
+        leadSearchFrame = requestAnimationFrame(() => {
+            renderLeads();
+            leadSearchFrame = 0;
+        });
+    }
+);
+
+document.getElementById("filterStatus").addEventListener(
+    "change",
+    function() {
+
+        currentPage = 1;
+
+        renderLeads();
+
+    }
+);
+
+document.getElementById("filterProduct").addEventListener(
+    "change",
+    function() {
+
+        currentPage = 1;
+
+        renderLeads();
+
+    }
+);
+
+document.getElementById("filterSource").addEventListener(
+    "change",
+    function() {
+
+        currentPage = 1;
+
+        renderLeads();
+
+    }
+);
+
+/* =====================================
+   RESET FILTERS
+===================================== */
+
+function resetFilters() {
+
+    document.getElementById("searchLead").value = "";
+
+    document.getElementById("filterStatus").value = "";
+
+    document.getElementById("filterProduct").value = "";
+
+    document.getElementById("filterSource").value = "";
+
+    currentPage = 1;
+
+    renderLeads();
+
+}
+
+/* =====================================
+   PAGINATION
+===================================== */
+
+function previousPage() {
+
+    if (currentPage > 1) {
+
+        currentPage--;
+
+        renderLeads();
+
+    }
+
+}
+
+function nextPage() {
+
+    const filtered = getFilteredLeads();
+
+    if (currentPage * pageSize < filtered.length) {
+
+        currentPage++;
+
+        renderLeads();
+
+    }
+
+}
+
+/* =====================================
+   LEAD SUMMARY
+===================================== */
+
+function updateLeadSummary() {
+
+    const total = leads.length;
+
+    const newCount = leads.filter(
+        lead => lead.status === "New"
+    ).length;
+
+    const progressCount = leads.filter(
+        lead => ["Contacted","Qualified","Negotiation"].includes(lead.status)
+    ).length;
+
+    const convertedCount = leads.filter(
+        lead => lead.status === "Converted"
+    ).length;
+
+    document.getElementById("leadTotalCount").textContent = total;
+
+    document.getElementById("leadNewCount").textContent = newCount;
+
+    document.getElementById("leadProgressCount").textContent = progressCount;
+
+    document.getElementById("leadConvertedCount").textContent = convertedCount;
+
+}
+
+/* =====================================
+   DASHBOARD STATISTICS
+===================================== */
+
+function updateDashboardStats() {
+
+    const total = leads.length;
+
+    const newCount = leads.filter(
+        lead => lead.status === "New"
+    ).length;
+
+    const qualifiedCount = leads.filter(
+        lead => lead.status === "Qualified"
+    ).length;
+
+    const convertedCount = leads.filter(
+        lead => lead.status === "Converted"
+    ).length;
+
+    const followups = leads.filter(
+        lead => lead.followup
+    ).length;
+
+    const opportunities = leads.filter(
+        lead => !["Converted","Lost"].includes(lead.status)
+    ).length;
+
+    document.getElementById("dashboardTotalLeads").textContent =
+        total;
+
+    document.getElementById("dashboardNewLeads").textContent =
+        newCount;
+
+    document.getElementById("dashboardQualifiedLeads").textContent =
+        qualifiedCount;
+
+    document.getElementById("dashboardConvertedLeads").textContent =
+        convertedCount;
+
+    document.getElementById("followupCount").textContent =
+        followups + " scheduled follow-ups";
+
+    document.getElementById("opportunityCount").textContent =
+        opportunities + " active opportunities";
+
+    renderRecentLeads();
+
+    renderLeadDistribution();
+
+    updateLeadSummary();
+
+}
+
+/* =====================================
+   RECENT LEADS
+===================================== */
+
+function renderRecentLeads() {
+
+    const recent = leads.slice(0,5);
+
+    document.getElementById("recentLeadsBody").innerHTML =
+        recent.map(lead => `
+
+            <tr class="lead-row" data-id="${escapeHTML(lead.id)}">
+
+                <td>
+                    <div class="customer-name">
+                        ${escapeHTML(lead.name)}
+                    </div>
+                    <div class="customer-id">
+                        ${escapeHTML(lead.id)}
+                    </div>
+                </td>
+
+                <td>${escapeHTML(lead.product)}</td>
+
+                <td>
+                    <span class="status ${getStatusClass(lead.status)}">
+                        ${escapeHTML(lead.status)}
+                    </span>
+                </td>
+
+                <td>${escapeHTML(lead.followup || "Not Scheduled")}</td>
+
+            </tr>
+
+        `).join("");
+
+}
+
+/* =====================================
+   DASHBOARD LEAD DISTRIBUTION
+===================================== */
+
+function renderLeadDistribution() {
+
+    const statuses = [
+        "New",
+        "Contacted",
+        "Qualified",
+        "Negotiation",
+        "Converted",
+        "Lost"
+    ];
+
+    const total = leads.length || 1;
+
+    document.getElementById("leadSummary").innerHTML =
+        statuses.map(status => {
+
+            const count = leads.filter(
+                lead => lead.status === status
+            ).length;
+
+            const percentage = Math.round(count / total * 100);
+
+            return `
+
+                <div class="mb-3">
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span class="muted">${status}</span>
+
+                        <span class="muted">${count} (${percentage}%)</span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar"
+                            role="progressbar"
+                            style="width:${percentage}%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }).join("");
+
+}
+
+/* =====================================
+   EXPORT LEADS TO CSV
+===================================== */
+
+function exportLeads() {
+
+    const headers = [
+        "Customer ID",
+        "Customer Name",
+        "Phone",
+        "Email",
+        "Selected Items",
+        "Source",
+        "Status",
+        "Follow-up",
+        "Assigned Staff",
+        "Budget",
+        "First Call Remarks",
+        "First Call Saved At",
+        "Second Call Remarks",
+        "Second Call Saved At",
+        "Third Call Remarks",
+        "Third Call Saved At",
+        "Final Remarks"
+    ];
+
+    const rows = leads.map(lead => [
+
+        lead.id,
+        lead.name,
+        lead.phone,
+        lead.email,
+        lead.product,
+        lead.source,
+        lead.status,
+        lead.followup,
+        lead.staff,
+        lead.budget,
+        lead.remark1,
+        lead.remark1At ? getIndianDateTime(lead.remark1At) : "",
+        lead.remark2,
+        lead.remark2At ? getIndianDateTime(lead.remark2At) : "",
+        lead.remark3,
+        lead.remark3At ? getIndianDateTime(lead.remark3At) : "",
+        lead.finalRemark
+
+    ]);
+
+    const csv = [headers,...rows].map(row => {
+
+        return row.map(value => {
+
+            return '"' + String(value ?? "").replace(/"/g,'""') + '"';
+
+        }).join(",");
+
+    }).join("\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csv],
+        {type:"text/csv;charset=utf-8;"}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = "FURN_ART_INDIA_Leads.csv";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+/* =====================================
+   INITIALIZE
+===================================== */
+
+function initializeCRM() {
+
+    renderLeads();
+
+    updateDashboardStats();
+
+    showPage("dashboard");
+
+}
+
+initializeCRM();
+
+
+
+/* =====================================================
+   AI SALES AGENT — FOLLOW-UP AUTOMATION ADAPTER
+   This front-end dispatches signed-integration requests to
+   the user's own secure backend. No platform secrets live here.
+===================================================== */
+const FAI_AGENT_SETTINGS_KEY = "furnArtIndia_agent_settings_v1";
+const FAI_AGENT_SENT_KEY = "furnArtIndia_agent_sent_v1";
+let faiAgentTimer = null;
+
+function getAgentSettings() {
+    try { return JSON.parse(localStorage.getItem(FAI_AGENT_SETTINGS_KEY) || "{}"); }
+    catch (_) { return {}; }
+}
+function saveAgentSettings() {
+    const url = (document.getElementById("agentWebhookUrl")?.value || "").trim();
+    if (url && !/^https:\/\//i.test(url)) { alert("Please use a secure HTTPS webhook URL."); return; }
+    const settings = getAgentSettings(); settings.webhookUrl = url;
+    const apiKey = (document.getElementById("agentApiKey")?.value || "").trim();
+    if (apiKey) sessionStorage.setItem("furnArtIndia_agent_api_key_v1", apiKey);
+    localStorage.setItem(FAI_AGENT_SETTINGS_KEY, JSON.stringify(settings));
+    updateAgentConnectionUI(); refreshAgentDashboard();
+    const note = document.getElementById("agentConnectionNote"); if (note) note.textContent = url ? "Webhook URL saved in this browser. Test the connection before enabling live automation." : "Webhook URL cleared. Automated sending and AI calls are disabled.";
+}
+function updateAgentConnectionUI() {
+    const settings = getAgentSettings();
+    const input = document.getElementById("agentWebhookUrl");
+    if (input && input.value === "") input.value = settings.webhookUrl || "";
+    const connected = !!settings.webhookUrl;
+    const status = document.getElementById("agentConnectionStatus"); if (status) status.textContent = connected ? "Webhook configured · not verified" : "Backend not connected";
+}
+async function agentRequest(action, lead, extra = {}) {
+    const settings = getAgentSettings();
+    if (!settings.webhookUrl) throw new Error("Configure the secure automation webhook in the AI Agent page first.");
+    const apiKey = sessionStorage.getItem("furnArtIndia_agent_api_key_v1") || "";
+    if (!apiKey) throw new Error("Enter the private CRM API key in the AI Agent settings and save the connection.");
+    const response = await fetch(settings.webhookUrl, {
+        method:"POST", headers:{"Content-Type":"application/json", "x-api-key":apiKey},
+        body:JSON.stringify({source:"furn-art-india-crm", action, customer:lead ? {id:lead.id,name:lead.name,phone:lead.phone,email:lead.email,product:lead.product,followup:lead.followup,source:lead.source} : null, ...extra})
+    });
+    if (!response.ok) throw new Error("Backend returned HTTP " + response.status);
+    const data = await response.json().catch(() => ({}));
+    if (data && data.success === false) throw new Error(data.message || "Backend rejected the request.");
+    return data;
+}
+async function testAgentConnection() {
+    const settings = getAgentSettings();
+    if (!settings.webhookUrl) { alert("Save your HTTPS webhook URL first."); return; }
+    try { await agentRequest("ping", null, {timestamp:new Date().toISOString()}); const note=document.getElementById("agentConnectionNote"); if(note) note.textContent="Connection test successful. Your backend responded."; const status=document.getElementById("agentConnectionStatus"); if(status) status.textContent="Backend reachable"; }
+    catch (error) { const note=document.getElementById("agentConnectionNote"); if(note) note.textContent="Connection test failed: " + error.message; alert(error.message); }
+}
+function getAgentLead() { return leads.find(item => item.id === currentLeadId); }
+function renderCustomerAgentControls(lead) {
+    const channel=document.getElementById("agentCustomerChannel"), date=document.getElementById("agentCustomerDate"), time=document.getElementById("agentCustomerTime"), consent=document.getElementById("agentCustomerConsent"), message=document.getElementById("agentCustomerMessage"), status=document.getElementById("customerAgentStatus");
+    if (!channel || !lead) return;
+    channel.value=lead.agentChannel || "whatsapp"; date.value=lead.agentFollowupDate || lead.followup || ""; time.value=lead.agentFollowupTime || "10:00"; consent.checked=!!lead.agentConsent; message.value=lead.agentMessage || ("Hello " + (lead.name || "") + ", this is FURN ART INDIA. We are following up on your enquiry for " + (lead.product || "our furniture products") + ". Please let us know if we can assist you.");
+    status.textContent=lead.agentFollowupEnabled ? "Auto follow-up scheduled" : "Not scheduled";
+}
+async function saveCustomerAgentFollowup() {
+    const lead=getAgentLead(); if(!lead) return;
+    const channel=document.getElementById("agentCustomerChannel").value;
+    const date=document.getElementById("agentCustomerDate").value;
+    const time=document.getElementById("agentCustomerTime").value || "10:00";
+    const consent=document.getElementById("agentCustomerConsent").checked;
+    const message=document.getElementById("agentCustomerMessage").value.trim();
+    if(!date || !message) { alert("Please enter a send date and message."); return; }
+    if(!consent) { alert("Please confirm the customer's permission before scheduling an automatic message."); return; }
+    const sendKey=date+"T"+time+"|"+channel;
+    try {
+        const result=await agentRequest("schedule_followup",lead,{channel,message,scheduledFor:sendKey,customerConsent:true,idempotencyKey:lead.id+"-"+sendKey});
+        lead.agentChannel=channel; lead.agentFollowupDate=date; lead.agentFollowupTime=time; lead.agentConsent=true; lead.agentMessage=message; lead.agentFollowupEnabled=true; lead.agentLastSentKey="";
+        lead.history=lead.history||[]; lead.history.push({title:"AI Agent Follow-up Scheduled",date:new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date()),description:"Server-side individual "+channel+" message scheduled for "+date+" at "+time+" IST."});
+        saveLeadsToStorage();
+        const status=document.getElementById("customerAgentStatus"); if(status) status.textContent="Scheduled on server";
+        const note=document.getElementById("customerAgentNote"); if(note) note.textContent=result.message || "Follow-up saved on the server.";
+        refreshAgentDashboard();
+    } catch(error) { alert("Follow-up was not scheduled on the server: "+error.message); }
+}
+function openCustomerMessageChannel() {
+    const lead=getAgentLead(); if(!lead) return;
+    const channel=document.getElementById("agentCustomerChannel").value; const message=document.getElementById("agentCustomerMessage").value.trim(); const phone=(lead.phone||"").replace(/[^0-9+]/g,""); const encoded=encodeURIComponent(message); let url="";
+    if(channel==="whatsapp") url="https://wa.me/"+phone.replace(/^\+/,"")+"?text="+encoded;
+    else if(channel==="facebook") url="https://www.facebook.com/messages/";
+    else if(channel==="instagram") url="https://www.instagram.com/direct/inbox/";
+    else if(channel==="linkedin") url="https://www.linkedin.com/messaging/";
+    else if(channel==="x") url="https://x.com/messages";
+    else if(channel==="telegram") url="https://t.me/";
+    else if(channel==="sms") url="sms:"+phone+(message?"?body="+encoded:"");
+    else if(channel==="email") url="mailto:"+encodeURIComponent(lead.email||"")+"?subject="+encodeURIComponent("Follow-up from FURN ART INDIA")+"&body="+encoded;
+    if(!url || ((channel==="whatsapp") && !phone)) { alert("A valid customer phone number is required for WhatsApp."); return; }
+    window.open(url,"_blank","noopener,noreferrer");
+}
+function callCustomerDirect() {
+    const lead=getAgentLead(); if(!lead) return; const phone=(lead.phone||"").replace(/[^0-9+*#,;]/g,"");
+    if(!phone) { alert("This customer does not have a phone number."); return; }
+    window.location.href="tel:"+phone;
+}
+async function startCustomerAICall() {
+    const lead=getAgentLead(); if(!lead) return;
+    if(!lead.phone) { alert("Add a phone number before requesting an AI call."); return; }
+    if(!confirm("Send an AI voice-call request for " + lead.name + "? Please ensure the customer has agreed to receive calls.")) return;
+    try { const result=await agentRequest("start_ai_call",lead,{consentConfirmed:true,requestedAt:new Date().toISOString()}); const note=document.getElementById("customerAgentNote"); if(note) note.textContent=result.message || "AI call request accepted by your backend."; }
+    catch(error) { alert("AI call was not started: " + error.message + "\nUse Call Customer for a normal device call, or configure your voice provider backend."); }
+}
+function getAgentDateTimeParts() {
+    const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+    const v={}; parts.forEach(p=>{if(p.type!=="literal")v[p.type]=p.value;}); return {date:v.year+"-"+v.month+"-"+v.day,time:v.hour+":"+v.minute};
+}
+async function runDueAgentFollowups() {
+    // Delivery is performed by the Railway worker, even when this browser is closed.
+    return;
+}
+function refreshAgentDashboard() {
+    const scheduled=leads.filter(l=>l.agentFollowupEnabled&&l.agentConsent); const now=getAgentDateTimeParts(); const due=scheduled.filter(l=>l.agentFollowupDate<=now.date);
+    const sent=leads.filter(l=>!!l.agentLastSentAt);
+    const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=String(val);};
+    set("agentScheduledCount",scheduled.length);set("agentDueCount",due.length);set("agentSentCount",sent.length);
+    const queue=document.getElementById("agentQueueList"); if(queue) { queue.innerHTML=scheduled.length?scheduled.slice().sort((a,b)=>(a.agentFollowupDate||"").localeCompare(b.agentFollowupDate||"")).map(l=>'<div class="agent-queue-item"><div><div class="agent-queue-title">'+escapeHTML(l.name||"Customer")+'</div><div class="agent-queue-meta">'+escapeHTML(l.agentChannel||"whatsapp")+' · '+escapeHTML(l.agentFollowupDate||"")+' '+escapeHTML(l.agentFollowupTime||"10:00")+' IST · '+escapeHTML(l.phone||"")+'</div></div><button class="btn btn-sm btn-outline-glass" data-agent-open="'+escapeHTML(l.id)+'">Open</button></div>').join(""):'<div class="agent-queue-empty">No scheduled agent follow-ups yet. Open a customer profile to schedule one.</div>'; queue.querySelectorAll("[data-agent-open]").forEach(btn=>btn.addEventListener("click",()=>openCustomerDetails(btn.dataset.agentOpen))); }
+    updateAgentConnectionUI();
+}
+
+// Keep the customer controls in sync whenever the existing customer modal opens.
+const _faiOriginalOpenCustomerDetails = openCustomerDetails;
+openCustomerDetails = function(id) { _faiOriginalOpenCustomerDetails(id); const lead=leads.find(item=>item.id===id); if(lead) renderCustomerAgentControls(lead); };
+
+// Run checks while this browser tab is open; production background delivery belongs on the server.
+updateAgentConnectionUI(); refreshAgentDashboard();
+if(faiAgentTimer) clearInterval(faiAgentTimer);
+
+</script>
+
+</body>
+</html>
